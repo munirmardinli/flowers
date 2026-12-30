@@ -348,6 +348,7 @@ export const en: DictionaryBase = {
   footer: {
     rights: "All rights reserved.",
     visit: "Visit us in Gütersloh",
+    createdBy: "Created by Munir Mardinli",
   },
   galleryUi: {
     prev: "Previous image",

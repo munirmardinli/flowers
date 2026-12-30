@@ -24,7 +24,7 @@ export function LegalView({ locale, dict, kind }: LegalViewProps) {
     <>
       <PageHero title={content.title} />
       <Breadcrumbs locale={locale} dict={dict} items={[{ label: navLabel }]} />
-      <PageContainer sx={{ py: { xs: 5, md: 7 } }}>
+      <PageContainer sx={{ py: { xs: 3.5, md: 5 } }}>
         <Box
           component="article"
           sx={{

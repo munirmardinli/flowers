@@ -62,7 +62,7 @@ export function Gallery({ title, lead, images, copy }: GalleryProps) {
   }
 
   return (
-    <PageContainer sx={{ py: { xs: 6, md: 9 } }}>
+    <PageContainer sx={{ py: { xs: 4, md: 6 } }}>
       <SectionHeading title={title} lead={lead} />
       <Box
         ref={regionRef}

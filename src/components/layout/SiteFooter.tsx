@@ -33,9 +33,9 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
       component="footer"
       sx={{
         color: "footer.text",
-        mt: 4,
-        pt: 6,
-        pb: 4,
+        mt: 2.5,
+        pt: 4,
+        pb: 3,
         bgcolor: "footer.bg",
         borderTop: "1px solid",
         borderColor: "footer.border",
@@ -160,9 +160,14 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
             borderColor: "footer.border",
           }}
         >
-          <Typography variant="body2" sx={{ color: "footer.muted" }}>
-            © {new Date().getFullYear()} {business.name}. {dict.footer.rights}
-          </Typography>
+          <Box>
+            <Typography variant="body2" sx={{ color: "footer.muted" }}>
+              © {new Date().getFullYear()} {business.name}. {dict.footer.rights}
+            </Typography>
+            <Typography variant="body2" sx={{ color: "footer.muted", mt: 0.5 }}>
+              {dict.footer.createdBy}
+            </Typography>
+          </Box>
           <Box sx={{ flexGrow: 1 }} />
           <NavLink href={getViewHref(locale, "imprint")} color="inherit">
             {dict.nav.imprint}

@@ -352,6 +352,7 @@ export const de: DictionaryBase = {
   footer: {
     rights: "Alle Rechte vorbehalten.",
     visit: "Besuchen Sie uns in Gütersloh",
+    createdBy: "Erstellt von Munir Mardinli",
   },
   galleryUi: {
     prev: "Vorheriges Bild",

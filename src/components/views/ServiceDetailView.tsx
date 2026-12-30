@@ -55,7 +55,7 @@ export function ServiceDetailView({
           { label: service.title },
         ]}
       />
-      <PageContainer sx={{ py: { xs: 5, md: 8 } }}>
+      <PageContainer sx={{ py: { xs: 3.5, md: 5.5 } }}>
         <Box
           sx={{
             display: "grid",

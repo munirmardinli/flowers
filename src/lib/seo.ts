@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Locale, MetadataInput, PageKey, ServiceId } from "@/modular/types";
 import { getDictionary, getService } from "@/i18n";
-import { SITE_URL, business } from "@/lib/site";
+import { SITE_AUTHOR, SITE_URL, business } from "@/lib/site";
 import { getViewHref } from "@/lib/view";
 
 function absolute(path: string): string {
@@ -24,7 +24,13 @@ export function buildMetadata({
     metadataBase: new URL(SITE_URL),
     title: seo.title,
     description: seo.description,
-    keywords: seo.keywords,
+    keywords: [
+      ...seo.keywords,
+      SITE_AUTHOR,
+      locale === "de" ? "erstellt von Munir Mardinli" : "created by Munir Mardinli",
+    ],
+    authors: [{ name: SITE_AUTHOR }],
+    creator: SITE_AUTHOR,
     alternates: {
       canonical: absolute(path),
       languages: {

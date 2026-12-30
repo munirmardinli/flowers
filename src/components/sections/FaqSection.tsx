@@ -22,7 +22,7 @@ export function FaqSection({ title, lead, items }: FaqSectionProps) {
   const [expanded, setExpanded] = useState<string | false>(false);
 
   return (
-    <PageContainer sx={{ py: { xs: 6, md: 9 } }}>
+    <PageContainer sx={{ py: { xs: 4, md: 6 } }}>
       {title ? <SectionHeading title={title} lead={lead} /> : null}
       <Box
         sx={{

@@ -10,7 +10,7 @@ export function ContactView({ locale, dict }: PageViewProps) {
     <>
       <PageHero title={dict.contact.title} lead={dict.contact.lead} />
       <Breadcrumbs locale={locale} dict={dict} items={[{ label: dict.nav.contact }]} />
-      <PageContainer sx={{ py: { xs: 4, md: 7 } }}>
+      <PageContainer sx={{ py: { xs: 3, md: 5 } }}>
         <Surface>
           <ContactForm copy={dict.form} />
         </Surface>

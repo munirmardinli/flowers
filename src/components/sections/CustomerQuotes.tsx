@@ -24,11 +24,6 @@ function initials(name: string) {
     .join("");
 }
 
-function quoted(text: string) {
-  const clean = text.replace(/^[„“"']+|[“”"']+$/g, "").trim();
-  return `"${clean}"`;
-}
-
 function subscribeMotion(onStoreChange: () => void) {
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
   media.addEventListener("change", onStoreChange);
@@ -121,7 +116,7 @@ export function CustomerQuotes({ locale, dict }: PageViewProps) {
   }
 
   return (
-    <PageContainer sx={{ py: { xs: 2, md: 4 }, pb: { xs: 6, md: 9 } }}>
+    <PageContainer sx={{ py: { xs: 1.5, md: 2.5 }, pb: { xs: 4, md: 6 } }}>
       <SectionHeading title={dict.home.quotesTitle} lead={dict.home.quotesLead} />
       <Box
         ref={rootRef}
@@ -182,7 +177,7 @@ export function CustomerQuotes({ locale, dict }: PageViewProps) {
           </Box>
           <Box>
             <Typography component="blockquote" sx={{ m: 0, fontSize: { xs: 20, md: 26 }, lineHeight: 1.45 }}>
-              {quoted(current.quote)}
+              {current.quote}
             </Typography>
             <Stack direction="row" spacing={1} sx={{ mt: 2, alignItems: "center", flexWrap: "wrap" }}>
               <Typography

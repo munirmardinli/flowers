@@ -15,7 +15,7 @@ export function SectionHeading({
   align = "left",
 }: SectionHeadingProps) {
   return (
-    <Box sx={{ mb: { xs: 3, md: 4 }, textAlign: align, width: "100%" }}>
+    <Box sx={{ mb: { xs: 2, md: 2.5 }, textAlign: align, width: "100%" }}>
       {eyebrow ? (
         <Typography
           sx={{

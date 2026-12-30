@@ -12,12 +12,12 @@ interface CtaBannerProps {
 
 export function CtaBanner({ locale, dict }: CtaBannerProps) {
   return (
-    <Box sx={{ py: { xs: 4, md: 6 } }}>
+    <Box sx={{ py: { xs: 3, md: 4 } }}>
       <PageContainer>
         <Box
           sx={{
             px: { xs: 3, md: 8 },
-            py: { xs: 5, md: 7 },
+            py: { xs: 4, md: 5 },
             borderRadius: "32px",
             textAlign: "center",
             color: "hero.text",

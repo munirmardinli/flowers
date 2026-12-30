@@ -21,8 +21,8 @@ export function AboutView({ locale, dict }: PageViewProps) {
         imageAlt={dict.about.title}
       />
       <Breadcrumbs locale={locale} dict={dict} items={[{ label: dict.nav.about }]} />
-      <PageContainer sx={{ py: { xs: 5, md: 8 } }}>
-        <Box sx={{ width: "100%", mb: { xs: 5, md: 7 } }}>
+      <PageContainer sx={{ py: { xs: 3.5, md: 5.5 } }}>
+        <Box sx={{ width: "100%", mb: { xs: 3.5, md: 5 } }}>
           {dict.about.body.map((paragraph) => (
             <Typography
               key={paragraph}

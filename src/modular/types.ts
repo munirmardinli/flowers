@@ -311,6 +311,7 @@ export interface Dictionary {
   footer: {
     rights: string;
     visit: string;
+    createdBy: string;
   };
   galleryUi: GalleryCopy;
   breadcrumbs: {

@@ -65,7 +65,7 @@ export function NewsView({ locale, dict }: PageViewProps) {
     <>
       <PageHero title={dict.newsPage.title} lead={dict.newsPage.lead} />
       <Breadcrumbs locale={locale} dict={dict} items={[{ label: dict.nav.news }]} />
-      <PageContainer sx={{ py: { xs: 5, md: 7 } }}>
+      <PageContainer sx={{ py: { xs: 3.5, md: 5 } }}>
         <Box
           sx={{
             display: "grid",

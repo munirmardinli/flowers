@@ -28,7 +28,7 @@ export function ServiceGrid({
   columns = 3,
 }: ServiceGridProps) {
   return (
-    <PageContainer id={id} sx={{ py: { xs: 6, md: 9 }, scrollMarginTop: 148 }}>
+    <PageContainer id={id} sx={{ py: { xs: 4, md: 6 }, scrollMarginTop: 148 }}>
       {title ? (
         <SectionHeading eyebrow={eyebrow} title={title} lead={lead} />
       ) : null}

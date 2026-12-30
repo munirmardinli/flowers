@@ -56,6 +56,10 @@ export function floristJsonLd(locale: Locale, dict: Dictionary) {
     },
     description: dict.home.seo.description,
     inLanguage: locale,
+    creator: {
+      "@type": "Person",
+      name: "Munir Mardinli",
+    },
     ...(getVisibleSocialLinks().length > 0
       ? { sameAs: getVisibleSocialLinks().map((item) => item.url) }
       : {}),

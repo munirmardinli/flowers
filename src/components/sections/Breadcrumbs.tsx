@@ -40,7 +40,7 @@ const crumbLinkSx = {
 
 export function Breadcrumbs({ locale, dict, items, trailing }: BreadcrumbsProps) {
   return (
-    <Box sx={{ pt: 2.5, pb: trailing ? 1 : 0 }}>
+    <Box sx={{ pt: 1.5, pb: trailing ? 0.5 : 0 }}>
       <PageContainer>
         <Box
           sx={{

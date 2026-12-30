@@ -85,7 +85,7 @@ export function HomeView({ locale, dict }: PageViewProps) {
         </PageContainer>
       </Box>
 
-      <PageContainer sx={{ py: { xs: 6, md: 9 } }}>
+      <PageContainer sx={{ py: { xs: 4, md: 6 } }}>
         <Typography variant="h3" component="h2" sx={{ mb: 2, width: "100%" }}>
           {dict.home.introTitle}
         </Typography>
