@@ -133,6 +133,7 @@ export function HomeView({ locale, dict }: PageViewProps) {
         categoryLabel={dict.home.moreTitle}
         services={moreServices}
         moreLabel={dict.home.moreLabel}
+        columns={2}
       />
       <Gallery
         title={dict.home.galleryTitle}

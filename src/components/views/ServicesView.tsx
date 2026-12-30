@@ -126,6 +126,7 @@ export function ServicesView({ locale, dict }: PageViewProps) {
           categoryLabel={dict.home.moreTitle}
           services={moreServices}
           moreLabel={dict.home.moreLabel}
+          columns={2}
         />
       ) : null}
     </>
