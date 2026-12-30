@@ -1,0 +1,20 @@
+{
+  "socialTitle": {
+    "de": "Folgen Sie uns",
+    "en": "Follow us"
+  },
+  "social": [
+    {
+      "key": "facebook",
+      "value": "Facebook",
+      "url": "https://www.facebook.com/blumenknorr",
+      "visible": false
+    },
+    {
+      "key": "instagram",
+      "value": "Instagram",
+      "url": "https://www.instagram.com/blumenknorr",
+      "visible": true
+    }
+  ]
+}

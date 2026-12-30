@@ -38,6 +38,20 @@ export interface BusinessHours {
   close: string | null;
 }
 
+export type SocialKey = "facebook" | "instagram";
+
+export interface FooterSocialItem {
+  key: SocialKey;
+  value: string;
+  url: string;
+  visible: boolean;
+}
+
+export interface FooterConfig {
+  socialTitle: LocalizedText;
+  social: FooterSocialItem[];
+}
+
 export interface BusinessInfo {
   name: string;
   legalName: string;

@@ -17,6 +17,12 @@ declare module "@mui/material/styles" {
       blush: string;
       ink: string;
     };
+    footer: {
+      bg: string;
+      text: string;
+      muted: string;
+      border: string;
+    };
   }
   interface PaletteOptions {
     inverse?: PaletteOptions["primary"];
@@ -28,6 +34,12 @@ declare module "@mui/material/styles" {
     logo?: {
       blush?: string;
       ink?: string;
+    };
+    footer?: {
+      bg?: string;
+      text?: string;
+      muted?: string;
+      border?: string;
     };
   }
 }
@@ -80,6 +92,12 @@ export function createAppTheme(
       logo: {
         blush: logoBlush,
         ink: logoInk,
+      },
+      footer: {
+        bg: "#120D10",
+        text: "#F8F1F4",
+        muted: "rgba(248,241,244,0.78)",
+        border: "rgba(228,184,200,0.18)",
       },
     },
     typography: {
