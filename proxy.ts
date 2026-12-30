@@ -55,6 +55,7 @@ const ALLOWED_HOSTS = new Set([
   "::1",
   "blumenknorr.de",
   "www.blumenknorr.de",
+  process.env.NEXT_PUBLIC_SITE_URL,
 ]);
 
 export function proxy(request: NextRequest) {

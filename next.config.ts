@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
       exclude: ['error', 'warn'],
     } : false,
   },
+  env: {
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+    TURBO_TELEMETRY_DISABLED: "1",
+  },
 };
 
 export default nextConfig;

@@ -1,27 +1,19 @@
-#previews:
-#  generation: automatic
-
 services:
  - type: web
-   name: cosmetic
-   repo: https://github.com/munirmardinli/cosmetic
+   name: flowers
+   repo: https://github.com/munirmardinli/flowers
    branch: main
    runtime: static
    buildCommand: npm ci && npm run build
    staticPublishPath: out
    pullRequestPreviewsEnabled: false
    autoDeploy: true
-   #ipAllowList: []
    renderSubdomainPolicy: disabled
    domains:
-     - cosmetic.mardinli.dev
+     - aldo.mardinli.dev
    envVars:
    - key: NEXT_PUBLIC_SITE_URL
-     value: https://cosmetic.mardinli.dev
-   - key: NEXT_PUBLIC_DEFAULT_LOCALE
-     value: de
-   - key: IS_COMMENTAR_ACTIVE
-     value: 0
+     value: https://aldo.mardinli.dev
    - key: TURBO_TELEMETRY_DISABLED
      value: 1
    headers:
