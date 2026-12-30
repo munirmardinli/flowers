@@ -52,6 +52,11 @@ export const de: DictionaryBase = {
     heroPrimary: "Leistungen ansehen",
     heroSecondary: "Besuch planen",
     introTitle: "Individuelle Arrangements für jeden Anlass",
+    quotesTitle: "Stimmen unserer Kunden",
+    quotesLead: "Google-Bewertungen von Kundinnen und Kunden.",
+    quotesPrev: "Vorherige Stimme",
+    quotesNext: "Nächste Stimme",
+    quotesLabel: "Kundenstimmen",
     introBody: [
       "Blumen Knorr bietet eine breite Palette an Leistungen, zugeschnitten auf Ihre Wünsche. Unser Team berät Sie umfassend – ob Blumenstrauß für einen besonderen Moment oder antike Einrichtungselemente für Ihr Zuhause.",
       "Für Firmenkunden planen wir florales Design und besondere Akzente, damit Events eine unvergessliche Atmosphäre erhalten. Jedes Detail zählt.",

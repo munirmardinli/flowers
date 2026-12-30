@@ -52,6 +52,18 @@ export interface FooterConfig {
   social: FooterSocialItem[];
 }
 
+export interface CustomerQuote {
+  quote: LocalizedText;
+  author: string;
+  rating: number;
+  date: LocalizedText;
+  visible: boolean;
+}
+
+export interface ReviewsConfig {
+  items: CustomerQuote[];
+}
+
 export interface BusinessInfo {
   name: string;
   legalName: string;
@@ -192,6 +204,11 @@ export interface Dictionary {
     heroSecondary: string;
     introTitle: string;
     introBody: string[];
+    quotesTitle: string;
+    quotesLead: string;
+    quotesPrev: string;
+    quotesNext: string;
+    quotesLabel: string;
     flowersTitle: string;
     moreTitle: string;
     galleryTitle: string;

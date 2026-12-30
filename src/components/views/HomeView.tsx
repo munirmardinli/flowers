@@ -4,8 +4,8 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import type { PageViewProps } from "@/modular/types";
 import { LinkButton } from "@/components/ui/LinkButton";
-import { Surface } from "@/components/ui/Surface";
 import { CtaBanner } from "@/components/sections/CtaBanner";
+import { CustomerQuotes } from "@/components/sections/CustomerQuotes";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { Gallery } from "@/components/sections/Gallery";
 import { ServiceGrid } from "@/components/sections/ServiceGrid";
@@ -86,17 +86,21 @@ export function HomeView({ locale, dict }: PageViewProps) {
       </Box>
 
       <PageContainer sx={{ py: { xs: 6, md: 9 } }}>
-        <Surface sx={{ width: "100%" }}>
-          <Typography variant="h3" component="h2" sx={{ mb: 2 }}>
-            {dict.home.introTitle}
+        <Typography variant="h3" component="h2" sx={{ mb: 2, width: "100%" }}>
+          {dict.home.introTitle}
+        </Typography>
+        {dict.home.introBody.map((paragraph) => (
+          <Typography
+            key={paragraph}
+            color="text.secondary"
+            sx={{ mb: 2, fontSize: 18, lineHeight: 1.75, width: "100%" }}
+          >
+            {paragraph}
           </Typography>
-          {dict.home.introBody.map((paragraph) => (
-            <Typography key={paragraph} color="text.secondary" sx={{ mb: 2, fontSize: 18 }}>
-              {paragraph}
-            </Typography>
-          ))}
-        </Surface>
+        ))}
       </PageContainer>
+
+      <CustomerQuotes locale={locale} dict={dict} />
 
       <ServiceGrid
         locale={locale}

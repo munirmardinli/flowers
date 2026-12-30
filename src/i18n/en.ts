@@ -52,6 +52,11 @@ export const en: DictionaryBase = {
     heroPrimary: "View services",
     heroSecondary: "Plan your visit",
     introTitle: "Tailored arrangements for every occasion",
+    quotesTitle: "What our customers say",
+    quotesLead: "Google reviews from customers.",
+    quotesPrev: "Previous review",
+    quotesNext: "Next review",
+    quotesLabel: "Customer reviews",
     introBody: [
       "Blumen Knorr offers a wide range of services, shaped around your wishes. Our team advises you in person — whether you need a bouquet for a special moment or antique pieces for your home.",
       "For corporate clients we plan floral design and distinctive accents so events feel memorable. Every detail matters.",

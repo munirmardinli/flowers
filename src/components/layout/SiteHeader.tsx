@@ -101,7 +101,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               px: 0.5,
               py: 0.5,
               border: "1px solid",
-              borderColor: onSite && view === "home" ? "primary.main" : "transparent",
+              borderColor: "primary.main",
               transition: "border-color 180ms ease, background-color 180ms ease",
               "&:hover": {
                 borderColor: "primary.main",

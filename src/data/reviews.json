@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "author": "Markus Blanke",
+      "rating": 5,
+      "date": { "de": "vor 4 Monaten", "en": "4 months ago" },
+      "quote": {
+        "de": "Ein Muss für alle die auf geschmackvolle, extravagante ausgefallene Deko und ein bisschen Kitsch und Chichi stehen. 😍 Die Blumensträuße sind Weltklasse und die Beratungsqualität ist auch nicht zu verachten. 😜 Der Inhaber hat nicht nur einen ausgefallenen Laden sondern ist auch ein ausgefallener Typ den man erlebt haben muss. 😉😃 Also nichts wie hin zum Erlebnisshopping. 👍😃",
+        "en": "A must for anyone who loves tasteful, extravagant, unusual decor and a little kitsch. The bouquets are world-class and the advice is excellent too. The owner not only has an unusual shop, he is also an unusual character you have to experience. So go and enjoy the visit."
+      },
+      "visible": true
+    },
+    {
+      "author": "Andrea Risch",
+      "rating": 5,
+      "date": { "de": "vor einem Jahr", "en": "a year ago" },
+      "quote": {
+        "de": "Ich habe beim Vorbeifahren diesen wunderschönen Laden entdeckt. Schon von Außen machte mich die Pflanzen Vielfalt neugierig. Es fühlte sich an, als würde ich einen Schlösschen betreten. Kronleuchter und Blumenvasen, unglaublich bezaubernde Accessoires. Und dann der Duft und die außergewöhnlichen Blumen und Topfpflanzen überall. Ich war verzaubert. Ein netter Herr kam auf mich zu und hat mich beraten. Sehr sympathisch und so stellten wir meinen Wunschstrauß zusammen. Noch Pflege Tipps bekommen und dann war ich auch noch überrascht, kein Vermögen ausgegeben zu haben. Eine ganz klare Kaufempfehlung, wer professionelle Beratung zu tollen Preisen sucht und so viel mehr geboten bekommt.",
+        "en": "I discovered this beautiful shop while driving by. Even from the outside, the variety of plants made me curious. It felt like stepping into a small castle. Chandeliers and flower vases, incredibly charming accessories. And then the fragrance and the extraordinary flowers and potted plants everywhere. I was enchanted. A friendly gentleman came over and advised me. He was very personable, and together we put together the bouquet I wanted. I also got care tips and was surprised that I had not spent a fortune. A clear recommendation for anyone looking for professional advice at great prices and so much more."
+      },
+      "visible": true
+    },
+    {
+      "author": "Kevin Jochmann",
+      "rating": 5,
+      "date": { "de": "vor 7 Monaten", "en": "7 months ago" },
+      "quote": {
+        "de": "Ganz toller Laden, hole dort öfter Blumen für meine Frau",
+        "en": "A really lovely shop. I often buy flowers there for my wife."
+      },
+      "visible": true
+    },
+    {
+      "author": "Katja Hohdorf",
+      "rating": 5,
+      "date": { "de": "vor 2 Monaten", "en": "2 months ago" },
+      "quote": {
+        "de": "Ein super schöner Laden mit super Auswahl und tollen Ambiente.",
+        "en": "A wonderfully beautiful shop with a great selection and a lovely atmosphere."
+      },
+      "visible": true
+    },
+    {
+      "author": "Katrin Pfeiffer",
+      "rating": 4,
+      "date": { "de": "vor einem Jahr", "en": "a year ago" },
+      "quote": {
+        "de": "Ein schöner Laden...nette Beratung...und ein schöner Strauss der viel Freude gemacht hat.",
+        "en": "A beautiful shop, friendly advice, and a lovely bouquet that brought a lot of joy."
+      },
+      "visible": true
+    },
+    {
+      "author": "Zehra Cetin",
+      "rating": 5,
+      "date": { "de": "vor 9 Monaten", "en": "9 months ago" },
+      "quote": {
+        "de": "Landhausstil Blumenladen und tolle frische Blumen und nette Mitarbeiterin",
+        "en": "A country-style flower shop with lovely fresh flowers and a friendly staff member."
+      },
+      "visible": true
+    },
+    {
+      "author": "Stella „Alicella“",
+      "rating": 5,
+      "date": { "de": "vor einem Jahr", "en": "a year ago" },
+      "quote": {
+        "de": "Der schönste Blumenladen in Gütersloh.",
+        "en": "The most beautiful flower shop in Gütersloh."
+      },
+      "visible": true
+    }
+  ]
+}
