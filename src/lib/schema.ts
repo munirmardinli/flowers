@@ -1,6 +1,6 @@
 import type { Dictionary, Locale, ServiceContent } from "@/modular/types";
 import { getVisibleSocialLinks } from "@/lib/footer";
-import { SITE_URL, business } from "@/lib/site";
+import { SITE_AUTHOR, SITE_AUTHOR_URL, SITE_URL, business } from "@/lib/site";
 import { getViewHref } from "@/lib/view";
 
 function absolute(path: string): string {
@@ -58,7 +58,8 @@ export function floristJsonLd(locale: Locale, dict: Dictionary) {
     inLanguage: locale,
     creator: {
       "@type": "Person",
-      name: "Munir Mardinli",
+      name: SITE_AUTHOR,
+      url: SITE_AUTHOR_URL,
     },
     ...(getVisibleSocialLinks().length > 0
       ? { sameAs: getVisibleSocialLinks().map((item) => item.url) }

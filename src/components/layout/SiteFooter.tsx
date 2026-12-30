@@ -11,7 +11,7 @@ import { OpeningHours } from "@/components/sections/OpeningHours";
 import { NavLink } from "@/components/ui/NavLink";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { footerConfig, getVisibleSocialLinks } from "@/lib/footer";
-import { business } from "@/lib/site";
+import { SITE_AUTHOR_URL, business } from "@/lib/site";
 import { getViewHref } from "@/lib/view";
 
 interface SiteFooterProps {
@@ -165,7 +165,18 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
               © {new Date().getFullYear()} {business.name}. {dict.footer.rights}
             </Typography>
             <Typography variant="body2" sx={{ color: "footer.muted", mt: 0.5 }}>
-              {dict.footer.createdBy}
+              <Link
+                href={SITE_AUTHOR_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                underline="hover"
+                sx={{
+                  color: "inherit",
+                  "&:hover": { color: "logo.blush" },
+                }}
+              >
+                {dict.footer.createdBy}
+              </Link>
             </Typography>
           </Box>
           <Box sx={{ flexGrow: 1 }} />

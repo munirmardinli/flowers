@@ -2,6 +2,7 @@ import type { BusinessHours, BusinessInfo } from "@/modular/types";
 
 export const SITE_URL = "https://www.blumenknorr.de";
 export const SITE_AUTHOR = "Munir Mardinli";
+export const SITE_AUTHOR_URL = "https://munir.mardinli.dev";
 
 export const business: BusinessInfo = {
   name: "Blumen Knorr",
