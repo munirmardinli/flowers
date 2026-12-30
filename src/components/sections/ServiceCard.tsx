@@ -1,8 +1,16 @@
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
+import BusinessCenterRoundedIcon from "@mui/icons-material/BusinessCenterRounded";
+import CakeRoundedIcon from "@mui/icons-material/CakeRounded";
+import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
+import HotelRoundedIcon from "@mui/icons-material/HotelRounded";
+import LightRoundedIcon from "@mui/icons-material/LightRounded";
+import LocalFloristRoundedIcon from "@mui/icons-material/LocalFloristRounded";
+import SpaRoundedIcon from "@mui/icons-material/SpaRounded";
+import WeekendRoundedIcon from "@mui/icons-material/WeekendRounded";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Link from "next/link";
-import type { Locale, ServiceContent } from "@/modular/types";
+import type { Locale, ServiceContent, ServiceId } from "@/modular/types";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { getViewHref } from "@/lib/view";
 
@@ -13,87 +21,124 @@ interface ServiceCardProps {
   featured?: boolean;
 }
 
+const serviceIcons: Record<ServiceId, typeof FavoriteRoundedIcon> = {
+  wedding: FavoriteRoundedIcon,
+  corporate: BusinessCenterRoundedIcon,
+  hotel: HotelRoundedIcon,
+  funeral: SpaRoundedIcon,
+  birthday: CakeRoundedIcon,
+  everyday: LocalFloristRoundedIcon,
+  chandelier: LightRoundedIcon,
+  decor: WeekendRoundedIcon,
+};
+
 export function ServiceCard({
   locale,
   service,
   moreLabel,
   featured = false,
 }: ServiceCardProps) {
+  const Icon = serviceIcons[service.id];
+
   return (
     <Box
       component={Link}
       href={getViewHref(locale, service.id)}
+      aria-label={`${service.title}: ${moreLabel}`}
       sx={{
         textDecoration: "none",
         color: "inherit",
         display: "block",
+        height: "100%",
       }}
     >
       <Box
         sx={{
           display: "flex",
-          flexDirection: "column",
+          flexDirection: featured ? { xs: "column", md: "row" } : "column",
+          height: "100%",
           borderRadius: "28px",
           overflow: "hidden",
           border: "1px solid",
           borderColor: "divider",
           bgcolor: "background.paper",
           backdropFilter: "blur(16px)",
-          transition: "transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease",
-          boxShadow: (theme) =>
-            theme.palette.mode === "dark"
-              ? "0 18px 40px rgba(0,0,0,0.28)"
-              : "0 18px 40px rgba(22,18,28,0.06)",
+          transition:
+            "transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease",
           "&:hover": {
             transform: "translateY(-6px)",
             borderColor: "primary.main",
             boxShadow: (theme) =>
               theme.palette.mode === "dark"
-                ? "0 28px 60px rgba(196,181,253,0.18)"
-                : "0 28px 60px rgba(124,58,237,0.16)",
+                ? "0 24px 50px rgba(228,184,200,0.16)"
+                : "0 24px 50px rgba(142,74,98,0.16)",
           },
           "&:hover img": {
-            transform: "scale(1.06)",
+            transform: "scale(1.05)",
+          },
+          "&:focus-visible": {
+            outline: "2px solid",
+            outlineColor: "primary.main",
+            outlineOffset: 3,
           },
         }}
       >
-        <Box sx={{ position: "relative" }}>
+        <Box
+          sx={{
+            position: "relative",
+            overflow: "hidden",
+            flex: featured ? { md: "1.15 1 0" } : "none",
+            "& img": { transition: "transform 500ms ease" },
+          }}
+        >
+          <MediaImage
+            src={service.image}
+            alt={service.imageAlt}
+            height={featured ? { xs: 240, md: 340 } : { xs: 210, md: 230 }}
+            sizes={
+              featured
+                ? "(max-width: 900px) 100vw, 58vw"
+                : "(max-width: 900px) 100vw, 33vw"
+            }
+          />
           <Box
+            aria-hidden
             sx={{
-              overflow: "hidden",
-              "& img": { transition: "transform 500ms ease" },
+              position: "absolute",
+              top: 16,
+              left: 16,
+              width: 46,
+              height: 46,
+              borderRadius: "16px",
+              display: "grid",
+              placeItems: "center",
+              bgcolor: "background.paper",
+              color: "primary.main",
+              border: "1px solid",
+              borderColor: "logo.blush",
+              boxShadow: "0 10px 24px rgba(20,15,18,0.18)",
             }}
           >
-            <MediaImage
-              src={service.image}
-              alt={service.imageAlt}
-              height={featured ? { xs: 240, md: 360 } : { xs: 220, md: 250 }}
-              sizes={featured ? "(max-width: 900px) 100vw, 66vw" : "(max-width: 900px) 100vw, 33vw"}
-            />
+            <Icon />
           </Box>
-          <Box
-            sx={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "linear-gradient(180deg, transparent 35%, rgba(14,11,18,0.72) 100%)",
-            }}
-          />
+        </Box>
+        <Box
+          sx={{
+            p: { xs: 2.5, md: featured ? 3.5 : 2.5 },
+            display: "flex",
+            flexDirection: "column",
+            gap: 1.25,
+            flex: featured ? { md: "0.85 1 0" } : 1,
+            justifyContent: "center",
+          }}
+        >
           <Typography
-            variant={featured ? "h3" : "h5"}
+            variant={featured ? "h4" : "h5"}
             component="h3"
-            sx={{
-              position: "absolute",
-              left: 20,
-              right: 20,
-              bottom: 16,
-              color: "hero.text",
-            }}
+            sx={{ color: "text.primary" }}
           >
             {service.title}
           </Typography>
-        </Box>
-        <Box sx={{ p: 2.5, display: "flex", flexDirection: "column", gap: 1.5, flexGrow: 1 }}>
           <Typography color="text.secondary" sx={{ flexGrow: 1 }}>
             {service.teaser}
           </Typography>

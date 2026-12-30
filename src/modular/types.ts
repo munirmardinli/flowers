@@ -101,6 +101,12 @@ export interface GalleryImage {
   alt: string;
 }
 
+export interface GalleryCopy {
+  prev: string;
+  next: string;
+  counter: string;
+}
+
 export interface OpeningHoursCopy {
   title: string;
   closed: string;
@@ -117,7 +123,11 @@ export interface ContactFormCopy {
   consent: string;
   submit: string;
   required: string;
+  requiredField: string;
+  contactRequired: string;
   contactHint: string;
+  invalidEmail: string;
+  invalidPhone: string;
   success: string;
   error: string;
 }
@@ -148,6 +158,7 @@ export interface Dictionary {
     call: string;
     skipMain: string;
     skipNav: string;
+    main: string;
     skipFooter: string;
   };
   home: {
@@ -236,6 +247,7 @@ export interface Dictionary {
     rights: string;
     visit: string;
   };
+  galleryUi: GalleryCopy;
   breadcrumbs: {
     home: string;
   };

@@ -83,6 +83,10 @@ export function searchParamsFromUrl(
   };
 }
 
+export function isHomePath(pathname: string | null | undefined): boolean {
+  return !pathname || pathname === "/" || pathname === "";
+}
+
 export function resolveView(
   q: string | null,
   locale: Locale,

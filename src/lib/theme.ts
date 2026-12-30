@@ -13,6 +13,10 @@ declare module "@mui/material/styles" {
       accent: string;
       overlay: string;
     };
+    logo: {
+      blush: string;
+      ink: string;
+    };
   }
   interface PaletteOptions {
     inverse?: PaletteOptions["primary"];
@@ -21,6 +25,10 @@ declare module "@mui/material/styles" {
       accent?: string;
       overlay?: string;
     };
+    logo?: {
+      blush?: string;
+      ink?: string;
+    };
   }
 }
 
@@ -28,6 +36,9 @@ const defaultFonts: ThemeFonts = {
   sans: '"Segoe UI", "Helvetica Neue", Arial, sans-serif',
   serif: 'Georgia, "Times New Roman", serif',
 };
+
+const logoBlush = "#E4B8C8";
+const logoInk = "#1A1214";
 
 export function createAppTheme(
   mode: PaletteMode,
@@ -39,32 +50,36 @@ export function createAppTheme(
     palette: {
       mode,
       primary: {
-        main: light ? "#7c3aed" : "#c4b5fd",
-        dark: light ? "#5b21b6" : "#a78bfa",
-        light: light ? "#c4b5fd" : "#ddd6fe",
-        contrastText: light ? "#ffffff" : "#16121c",
+        main: light ? "#8E4A62" : logoBlush,
+        dark: light ? "#6E354A" : "#C9899E",
+        light: light ? logoBlush : "#F3D5DF",
+        contrastText: light ? "#FFF8FA" : logoInk,
       },
       secondary: {
-        main: light ? "#e11d48" : "#fb7185",
-        contrastText: "#ffffff",
+        main: light ? logoInk : logoBlush,
+        contrastText: light ? "#FFF8FA" : logoInk,
       },
       background: {
-        default: light ? "#f4f0f7" : "#0e0b12",
-        paper: light ? "rgba(255,255,255,0.78)" : "rgba(24,18,30,0.78)",
+        default: light ? "#F8F1F4" : "#140F12",
+        paper: light ? "rgba(255,248,250,0.86)" : "rgba(32,24,28,0.86)",
       },
       text: {
-        primary: light ? "#16121c" : "#f6f1f8",
-        secondary: light ? "#5c5466" : "#b7adc0",
+        primary: light ? logoInk : "#F8F1F4",
+        secondary: light ? "#5C4A52" : "#D4BCC6",
       },
-      divider: light ? "rgba(22,18,28,0.08)" : "rgba(246,241,248,0.1)",
+      divider: light ? "rgba(26,18,20,0.1)" : "rgba(228,184,200,0.16)",
       inverse: {
-        main: light ? "#16121c" : "#1a1422",
-        contrastText: "#f6f1f8",
+        main: light ? logoInk : "#21181C",
+        contrastText: "#F8F1F4",
       },
       hero: {
-        text: "#ffffff",
-        accent: "#e9d5ff",
-        overlay: "rgba(14,11,18,0.78)",
+        text: "#FFF8FA",
+        accent: logoBlush,
+        overlay: "rgba(20,15,18,0.78)",
+      },
+      logo: {
+        blush: logoBlush,
+        ink: logoInk,
       },
     },
     typography: {
@@ -115,6 +130,24 @@ export function createAppTheme(
             paddingInline: 22,
             paddingBlock: 10,
             boxShadow: "none",
+            transition:
+              "background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease",
+            "&:hover": {
+              boxShadow: "none",
+              transform: "translateY(-1px)",
+            },
+          },
+          contained: {
+            "&:hover": {
+              backgroundColor: light ? "#6E354A" : "#F3D5DF",
+            },
+          },
+          text: {
+            "&:hover": {
+              backgroundColor: light
+                ? "rgba(228,184,200,0.38)"
+                : "rgba(228,184,200,0.14)",
+            },
           },
         },
       },
@@ -122,6 +155,23 @@ export function createAppTheme(
         styleOverrides: {
           root: {
             borderRadius: 999,
+            color: light ? logoInk : logoBlush,
+            transition:
+              "background-color 180ms ease, border-color 180ms ease, transform 180ms ease",
+            "&:hover": {
+              backgroundColor: light
+                ? "rgba(228,184,200,0.45)"
+                : "rgba(228,184,200,0.16)",
+              borderColor: light ? "#8E4A62" : logoBlush,
+              transform: "translateY(-1px)",
+            },
+          },
+        },
+      },
+      MuiSvgIcon: {
+        styleOverrides: {
+          root: {
+            color: "inherit",
           },
         },
       },
@@ -141,13 +191,20 @@ export function createAppTheme(
           },
         },
       },
+      MuiToolbar: {
+        styleOverrides: {
+          root: {
+            gap: 12,
+          },
+        },
+      },
       MuiOutlinedInput: {
         styleOverrides: {
           root: {
             borderRadius: "16px",
             backgroundColor: light
-              ? "rgba(255,255,255,0.72)"
-              : "rgba(14,11,18,0.55)",
+              ? "rgba(255,248,250,0.86)"
+              : "rgba(20,15,18,0.55)",
           },
         },
       },
@@ -165,8 +222,8 @@ export function createAppTheme(
             maxWidth: "100vw",
             overflowX: "hidden",
             backgroundImage: light
-              ? "radial-gradient(1200px 500px at 10% -10%, rgba(124,58,237,0.14), transparent 55%), radial-gradient(900px 400px at 100% 0%, rgba(225,29,72,0.08), transparent 50%)"
-              : "radial-gradient(1200px 500px at 10% -10%, rgba(124,58,237,0.28), transparent 55%), radial-gradient(900px 400px at 100% 0%, rgba(225,29,72,0.16), transparent 50%)",
+              ? "radial-gradient(1200px 500px at 10% -10%, rgba(228,184,200,0.55), transparent 55%), radial-gradient(900px 400px at 100% 0%, rgba(26,18,20,0.06), transparent 50%)"
+              : "radial-gradient(1200px 500px at 10% -10%, rgba(228,184,200,0.18), transparent 55%), radial-gradient(900px 400px at 100% 0%, rgba(228,184,200,0.08), transparent 50%)",
             backgroundAttachment: "fixed",
           },
           a: {

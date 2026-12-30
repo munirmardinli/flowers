@@ -1,6 +1,14 @@
+"use client";
+
+import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded";
+import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
-import type { GalleryImage } from "@/modular/types";
+import IconButton from "@mui/material/IconButton";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import { useState } from "react";
+import type { GalleryCopy, GalleryImage } from "@/modular/types";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -8,40 +16,150 @@ interface GalleryProps {
   title: string;
   lead?: string;
   images: GalleryImage[];
+  copy: GalleryCopy;
 }
 
-export function Gallery({ title, lead, images }: GalleryProps) {
+export function Gallery({ title, lead, images, copy }: GalleryProps) {
+  const [active, setActive] = useState(0);
+  const current = images[active];
+
+  if (!current) return null;
+
+  function show(index: number) {
+    const last = images.length - 1;
+    if (index < 0) {
+      setActive(last);
+      return;
+    }
+    if (index > last) {
+      setActive(0);
+      return;
+    }
+    setActive(index);
+  }
+
   return (
     <Container maxWidth="lg" sx={{ py: { xs: 6, md: 9 } }}>
       <SectionHeading title={title} lead={lead} />
       <Box
         sx={{
-          display: "grid",
-          gap: 1.5,
-          gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" },
-          gridAutoRows: { xs: 140, md: 180 },
+          borderRadius: "32px",
+          overflow: "hidden",
+          border: "1px solid",
+          borderColor: "divider",
+          bgcolor: "background.paper",
+          backdropFilter: "blur(16px)",
         }}
       >
-        {images.map((image, index) => (
+        <Box sx={{ position: "relative" }}>
+          <MediaImage
+            src={current.src}
+            alt={current.alt}
+            height={{ xs: 240, md: 420 }}
+            sizes="(max-width: 900px) 100vw, 1100px"
+          />
           <Box
-            key={image.src}
             sx={{
-              borderRadius: "22px",
-              overflow: "hidden",
-              gridColumn: index === 0 ? { xs: "span 2", md: "span 2" } : "auto",
-              gridRow: index === 0 ? { xs: "span 2", md: "span 2" } : "auto",
-              "& img": { transition: "transform 500ms ease" },
-              "&:hover img": { transform: "scale(1.05)" },
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(180deg, transparent 55%, rgba(20,15,18,0.72) 100%)",
+              pointerEvents: "none",
+            }}
+          />
+          <Stack
+            direction="row"
+            spacing={1}
+            sx={{
+              position: "absolute",
+              top: 16,
+              right: 16,
             }}
           >
-            <MediaImage
-              src={image.src}
-              alt={image.alt}
-              height="100%"
-              sizes={index === 0 ? "(max-width: 900px) 100vw, 50vw" : "(max-width: 900px) 50vw, 25vw"}
-            />
+            <IconButton
+              aria-label={copy.prev}
+              onClick={() => show(active - 1)}
+              sx={{
+                bgcolor: "rgba(20,15,18,0.55)",
+                color: "hero.text",
+                "&:hover": { bgcolor: "primary.main", color: "primary.contrastText" },
+              }}
+            >
+              <ChevronLeftRoundedIcon />
+            </IconButton>
+            <IconButton
+              aria-label={copy.next}
+              onClick={() => show(active + 1)}
+              sx={{
+                bgcolor: "rgba(20,15,18,0.55)",
+                color: "hero.text",
+                "&:hover": { bgcolor: "primary.main", color: "primary.contrastText" },
+              }}
+            >
+              <ChevronRightRoundedIcon />
+            </IconButton>
+          </Stack>
+          <Box sx={{ position: "absolute", left: { xs: 16, md: 28 }, right: 16, bottom: 20 }}>
+            <Typography sx={{ color: "hero.accent", fontWeight: 700, letterSpacing: "0.14em", fontSize: 12 }}>
+              {copy.counter
+                .replace("{current}", String(active + 1))
+                .replace("{total}", String(images.length))}
+            </Typography>
+            <Typography sx={{ color: "hero.text", fontSize: { xs: 16, md: 20 }, fontWeight: 600 }}>
+              {current.alt}
+            </Typography>
           </Box>
-        ))}
+        </Box>
+        <Box
+          role="list"
+          aria-label={title}
+          sx={{
+            display: "flex",
+            gap: 1.25,
+            p: 1.5,
+            overflowX: "auto",
+          }}
+        >
+          {images.map((image, index) => {
+            const selected = index === active;
+            return (
+              <Box
+                key={image.src}
+                role="listitem"
+                component="button"
+                type="button"
+                aria-label={image.alt}
+                aria-current={selected ? "true" : undefined}
+                onClick={() => setActive(index)}
+                sx={{
+                  p: 0,
+                  border: "2px solid",
+                  borderColor: selected ? "primary.main" : "transparent",
+                  borderRadius: "16px",
+                  overflow: "hidden",
+                  flex: "0 0 auto",
+                  width: { xs: 84, md: 112 },
+                  cursor: "pointer",
+                  bgcolor: "transparent",
+                  opacity: selected ? 1 : 0.72,
+                  transition: "opacity 180ms ease, border-color 180ms ease, transform 180ms ease",
+                  "&:hover": {
+                    opacity: 1,
+                    borderColor: "primary.main",
+                    transform: "translateY(-2px)",
+                  },
+                }}
+              >
+                <MediaImage
+                  src={image.src}
+                  alt=""
+                  height={{ xs: 64, md: 78 }}
+                  sizes="112px"
+                />
+              </Box>
+            );
+          })}
+        </Box>
       </Box>
     </Container>
   );

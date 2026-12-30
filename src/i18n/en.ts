@@ -27,6 +27,7 @@ export const en: DictionaryBase = {
     skipMain: "Skip to content",
     skipNav: "Skip to navigation",
     skipFooter: "Skip to footer",
+    main: "Main navigation",
   },
   home: {
     seo: {
@@ -297,7 +298,11 @@ export const en: DictionaryBase = {
       "I agree that these details may be processed to contact me. I can withdraw my consent at any time.",
     submit: "Prepare message",
     required: "Please fill in all required fields.",
+    requiredField: "This field is required",
+    contactRequired: "Email or phone is required",
     contactHint: "Please provide an email address or a phone number.",
+    invalidEmail: "Please enter a valid email address.",
+    invalidPhone: "Please enter a valid phone number.",
     success:
       "Your email app should open. If it does not, write to info@blumenknorr.de.",
     error: "The message could not be prepared. Please call us instead.",
@@ -310,6 +315,11 @@ export const en: DictionaryBase = {
   footer: {
     rights: "All rights reserved.",
     visit: "Visit us in Gütersloh",
+  },
+  galleryUi: {
+    prev: "Previous image",
+    next: "Next image",
+    counter: "Image {current} of {total}",
   },
   breadcrumbs: {
     home: "Home",

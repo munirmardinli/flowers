@@ -46,7 +46,11 @@ export function AboutView({ locale, dict }: PageViewProps) {
           ))}
         </Box>
       </Container>
-      <Gallery title={dict.home.galleryTitle} images={dict.gallery} />
+      <Gallery
+        title={dict.home.galleryTitle}
+        images={dict.gallery}
+        copy={dict.galleryUi}
+      />
       <CtaBanner locale={locale} dict={dict} />
     </>
   );

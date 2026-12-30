@@ -27,6 +27,7 @@ export const de: DictionaryBase = {
     skipMain: "Zum Inhalt springen",
     skipNav: "Zur Navigation springen",
     skipFooter: "Zur Fußzeile springen",
+    main: "Hauptnavigation",
   },
   home: {
     seo: {
@@ -301,7 +302,11 @@ export const de: DictionaryBase = {
       "Ich bin damit einverstanden, dass diese Daten zum Zwecke der Kontaktaufnahme verarbeitet werden. Ich kann meine Einwilligung jederzeit widerrufen.",
     submit: "Nachricht vorbereiten",
     required: "Bitte füllen Sie alle erforderlichen Felder aus.",
+    requiredField: "Dieses Feld ist Pflicht",
+    contactRequired: "E-Mail oder Telefon ist Pflicht",
     contactHint: "Bitte geben Sie eine E-Mail-Adresse oder Telefonnummer an.",
+    invalidEmail: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    invalidPhone: "Bitte geben Sie eine gültige Telefonnummer ein.",
     success:
       "Ihr E-Mail-Programm sollte sich öffnen. Falls nicht, schreiben Sie uns direkt an info@blumenknorr.de.",
     error: "Die Nachricht konnte nicht vorbereitet werden. Bitte rufen Sie uns an.",
@@ -314,6 +319,11 @@ export const de: DictionaryBase = {
   footer: {
     rights: "Alle Rechte vorbehalten.",
     visit: "Besuchen Sie uns in Gütersloh",
+  },
+  galleryUi: {
+    prev: "Vorheriges Bild",
+    next: "Nächstes Bild",
+    counter: "Bild {current} von {total}",
   },
   breadcrumbs: {
     home: "Startseite",

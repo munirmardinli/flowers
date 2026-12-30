@@ -3,6 +3,7 @@ import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import type { PageViewProps } from "@/modular/types";
+import { CallButton } from "@/components/ui/CallButton";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { Surface } from "@/components/ui/Surface";
 import { CtaBanner } from "@/components/sections/CtaBanner";
@@ -140,13 +141,12 @@ export function HomeView({ locale, dict }: PageViewProps) {
               <Typography sx={{ opacity: 0.8 }}>
                 {business.street}, {business.postalCode} {business.city}
               </Typography>
-              <LinkButton
-                href={business.phoneHref}
-                variant="contained"
-                sx={{ mt: 2 }}
-              >
-                {business.phoneDisplay}
-              </LinkButton>
+              <Box sx={{ mt: 2 }}>
+                <CallButton
+                  inverted
+                  label={`${dict.nav.call} ${business.phoneDisplay}`}
+                />
+              </Box>
             </Box>
           </Surface>
         </Box>
@@ -170,6 +170,7 @@ export function HomeView({ locale, dict }: PageViewProps) {
         title={dict.home.galleryTitle}
         lead={dict.home.galleryLead}
         images={dict.gallery}
+        copy={dict.galleryUi}
       />
       <FaqSection
         title={dict.home.faqTitle}

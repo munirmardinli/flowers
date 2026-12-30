@@ -32,6 +32,7 @@ export function LanguageSwitch({ locale, label }: LanguageSwitchProps) {
           border: "1px solid",
           borderColor: "divider",
           bgcolor: "background.paper",
+          color: "primary.main",
         }}
       >
         <TranslateRoundedIcon fontSize="small" />

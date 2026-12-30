@@ -21,10 +21,12 @@ export function ThemeToggle({ lightLabel, darkLabel }: ThemeToggleProps) {
         onClick={toggleMode}
         color="inherit"
         aria-label={label}
+        aria-pressed={mode === "dark"}
         sx={{
           border: "1px solid",
           borderColor: "divider",
           bgcolor: "background.paper",
+          color: "primary.main",
         }}
       >
         {mode === "light" ? (

@@ -22,7 +22,7 @@ export function CtaBanner({ locale, dict }: CtaBannerProps) {
             textAlign: "center",
             color: "hero.text",
             background: (theme) =>
-              `radial-gradient(800px 240px at 20% 0%, rgba(255,255,255,0.18), transparent 50%), linear-gradient(135deg, ${theme.palette.primary.dark} 0%, ${theme.palette.primary.main} 48%, ${theme.palette.secondary.main} 120%)`,
+              `radial-gradient(800px 240px at 20% 0%, rgba(228,184,200,0.28), transparent 50%), linear-gradient(135deg, ${theme.palette.logo.ink} 0%, ${theme.palette.primary.dark} 70%, ${theme.palette.primary.main} 120%)`,
             boxShadow: (theme) => `0 30px 70px ${theme.palette.primary.main}47`,
           }}
         >

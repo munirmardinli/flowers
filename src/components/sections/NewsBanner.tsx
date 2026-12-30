@@ -23,7 +23,7 @@ export function NewsBanner({ locale, dict, item }: NewsBannerProps) {
             borderRadius: "28px",
             color: "hero.text",
             background: (theme) =>
-              `linear-gradient(120deg, ${theme.palette.inverse.main} 0%, ${theme.palette.primary.dark} 55%, ${theme.palette.primary.main} 140%)`,
+              `linear-gradient(120deg, ${theme.palette.logo.ink} 0%, ${theme.palette.primary.dark} 62%, ${theme.palette.primary.main} 130%)`,
             boxShadow: (theme) =>
               theme.palette.mode === "dark"
                 ? "0 24px 50px rgba(0,0,0,0.28)"

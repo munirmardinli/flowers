@@ -35,12 +35,12 @@ export function ServiceGrid({
           gridTemplateColumns: {
             xs: "1fr",
             sm: "1fr 1fr",
-            md: featured ? "repeat(6, 1fr)" : "repeat(3, 1fr)",
+            md: featured ? "repeat(2, 1fr)" : "repeat(3, 1fr)",
           },
         }}
       >
-        {services.map((service, index) => {
-          const isFeatured = featured && index === 0;
+        {services.map((service) => {
+          const isFeatured = featured && service.id === services[0]?.id;
           return (
             <Box
               key={service.id}
@@ -49,13 +49,7 @@ export function ServiceGrid({
                 gridColumn: {
                   xs: "auto",
                   sm: isFeatured ? "1 / -1" : "auto",
-                  md: featured
-                    ? isFeatured
-                      ? "span 4"
-                      : index === 1
-                        ? "span 2"
-                        : "span 2"
-                    : "span 1",
+                  md: featured && isFeatured ? "1 / -1" : "auto",
                 },
               }}
             >
