@@ -1,25 +1,770 @@
 services:
- - type: web
-   name: flowers
-   repo: https://github.com/munirmardinli/flowers
-   branch: main
-   runtime: static
-   buildCommand: npm ci && npm run build
-   staticPublishPath: out
-   pullRequestPreviewsEnabled: false
-   autoDeploy: true
-   renderSubdomainPolicy: disabled
-   domains:
-     - aldo.mardinli.dev
-   envVars:
-   - key: NEXT_PUBLIC_SITE_URL
-     value: https://aldo.mardinli.dev
-   - key: TURBO_TELEMETRY_DISABLED
-     value: 1
-   headers:
-     - path: /*
-       name: X-Frame-Options
-       value: DENY
-     - path: /*
-       name: X-Content-Type-Options
-       value: nosniff
+  - type: web
+    name: flowers
+    repo: https://github.com/munirmardinli/flowers
+    branch: main
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: out
+    pullRequestPreviewsEnabled: false
+    autoDeploy: true
+    renderSubdomainPolicy: disabled
+    domains:
+      - aldo.mardinli.dev
+    envVars:
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://aldo.mardinli.dev
+      - key: TURBO_TELEMETRY_DISABLED
+        value: "1"
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=()"
+      - path: /*
+        name: X-DNS-Prefetch-Control
+        value: "on"
+      - path: /_next/static/*
+        name: Cache-Control
+        value: public,max-age=31536000,immutable
+    routes:
+      - type: redirect
+        source: /de
+        destination: "/?local=de"
+      - type: redirect
+        source: /de/
+        destination: "/?local=de"
+      - type: redirect
+        source: /en
+        destination: "/?local=en"
+      - type: redirect
+        source: /en/
+        destination: "/?local=en"
+      - type: redirect
+        source: /home
+        destination: "/?local=de"
+      - type: redirect
+        source: /home/
+        destination: "/?local=de"
+      - type: redirect
+        source: /de/home
+        destination: "/?local=de"
+      - type: redirect
+        source: /de/home/
+        destination: "/?local=de"
+      - type: redirect
+        source: /en/home
+        destination: "/?local=en"
+      - type: redirect
+        source: /en/home/
+        destination: "/?local=en"
+      - type: redirect
+        source: /services
+        destination: "/?local=de&q=services"
+      - type: redirect
+        source: /services/
+        destination: "/?local=de&q=services"
+      - type: redirect
+        source: /de/services
+        destination: "/?local=de&q=services"
+      - type: redirect
+        source: /de/services/
+        destination: "/?local=de&q=services"
+      - type: redirect
+        source: /en/services
+        destination: "/?local=en&q=services"
+      - type: redirect
+        source: /en/services/
+        destination: "/?local=en&q=services"
+      - type: redirect
+        source: /unsere-leistungen
+        destination: "/?local=de&q=services"
+      - type: redirect
+        source: /unsere-leistungen/
+        destination: "/?local=de&q=services"
+      - type: redirect
+        source: /de/unsere-leistungen
+        destination: "/?local=de&q=services"
+      - type: redirect
+        source: /de/unsere-leistungen/
+        destination: "/?local=de&q=services"
+      - type: redirect
+        source: /en/unsere-leistungen
+        destination: "/?local=en&q=services"
+      - type: redirect
+        source: /en/unsere-leistungen/
+        destination: "/?local=en&q=services"
+      - type: redirect
+        source: /about
+        destination: "/?local=de&q=about"
+      - type: redirect
+        source: /about/
+        destination: "/?local=de&q=about"
+      - type: redirect
+        source: /de/about
+        destination: "/?local=de&q=about"
+      - type: redirect
+        source: /de/about/
+        destination: "/?local=de&q=about"
+      - type: redirect
+        source: /en/about
+        destination: "/?local=en&q=about"
+      - type: redirect
+        source: /en/about/
+        destination: "/?local=en&q=about"
+      - type: redirect
+        source: /uber-uns
+        destination: "/?local=de&q=about"
+      - type: redirect
+        source: /uber-uns/
+        destination: "/?local=de&q=about"
+      - type: redirect
+        source: /de/uber-uns
+        destination: "/?local=de&q=about"
+      - type: redirect
+        source: /de/uber-uns/
+        destination: "/?local=de&q=about"
+      - type: redirect
+        source: /en/uber-uns
+        destination: "/?local=en&q=about"
+      - type: redirect
+        source: /en/uber-uns/
+        destination: "/?local=en&q=about"
+      - type: redirect
+        source: /contact
+        destination: "/?local=de&q=contact"
+      - type: redirect
+        source: /contact/
+        destination: "/?local=de&q=contact"
+      - type: redirect
+        source: /de/contact
+        destination: "/?local=de&q=contact"
+      - type: redirect
+        source: /de/contact/
+        destination: "/?local=de&q=contact"
+      - type: redirect
+        source: /en/contact
+        destination: "/?local=en&q=contact"
+      - type: redirect
+        source: /en/contact/
+        destination: "/?local=en&q=contact"
+      - type: redirect
+        source: /kontakt
+        destination: "/?local=de&q=contact"
+      - type: redirect
+        source: /kontakt/
+        destination: "/?local=de&q=contact"
+      - type: redirect
+        source: /de/kontakt
+        destination: "/?local=de&q=contact"
+      - type: redirect
+        source: /de/kontakt/
+        destination: "/?local=de&q=contact"
+      - type: redirect
+        source: /en/kontakt
+        destination: "/?local=en&q=contact"
+      - type: redirect
+        source: /en/kontakt/
+        destination: "/?local=en&q=contact"
+      - type: redirect
+        source: /careers
+        destination: "/?local=de&q=careers"
+      - type: redirect
+        source: /careers/
+        destination: "/?local=de&q=careers"
+      - type: redirect
+        source: /de/careers
+        destination: "/?local=de&q=careers"
+      - type: redirect
+        source: /de/careers/
+        destination: "/?local=de&q=careers"
+      - type: redirect
+        source: /en/careers
+        destination: "/?local=en&q=careers"
+      - type: redirect
+        source: /en/careers/
+        destination: "/?local=en&q=careers"
+      - type: redirect
+        source: /stellenangebot
+        destination: "/?local=de&q=careers"
+      - type: redirect
+        source: /stellenangebot/
+        destination: "/?local=de&q=careers"
+      - type: redirect
+        source: /de/stellenangebot
+        destination: "/?local=de&q=careers"
+      - type: redirect
+        source: /de/stellenangebot/
+        destination: "/?local=de&q=careers"
+      - type: redirect
+        source: /en/stellenangebot
+        destination: "/?local=en&q=careers"
+      - type: redirect
+        source: /en/stellenangebot/
+        destination: "/?local=en&q=careers"
+      - type: redirect
+        source: /faq
+        destination: "/?local=de&q=faq"
+      - type: redirect
+        source: /faq/
+        destination: "/?local=de&q=faq"
+      - type: redirect
+        source: /de/faq
+        destination: "/?local=de&q=faq"
+      - type: redirect
+        source: /de/faq/
+        destination: "/?local=de&q=faq"
+      - type: redirect
+        source: /en/faq
+        destination: "/?local=en&q=faq"
+      - type: redirect
+        source: /en/faq/
+        destination: "/?local=en&q=faq"
+      - type: redirect
+        source: /imprint
+        destination: "/?local=de&q=imprint"
+      - type: redirect
+        source: /imprint/
+        destination: "/?local=de&q=imprint"
+      - type: redirect
+        source: /de/imprint
+        destination: "/?local=de&q=imprint"
+      - type: redirect
+        source: /de/imprint/
+        destination: "/?local=de&q=imprint"
+      - type: redirect
+        source: /en/imprint
+        destination: "/?local=en&q=imprint"
+      - type: redirect
+        source: /en/imprint/
+        destination: "/?local=en&q=imprint"
+      - type: redirect
+        source: /impressum
+        destination: "/?local=de&q=imprint"
+      - type: redirect
+        source: /impressum/
+        destination: "/?local=de&q=imprint"
+      - type: redirect
+        source: /de/impressum
+        destination: "/?local=de&q=imprint"
+      - type: redirect
+        source: /de/impressum/
+        destination: "/?local=de&q=imprint"
+      - type: redirect
+        source: /en/impressum
+        destination: "/?local=en&q=imprint"
+      - type: redirect
+        source: /en/impressum/
+        destination: "/?local=en&q=imprint"
+      - type: redirect
+        source: /privacy
+        destination: "/?local=de&q=privacy"
+      - type: redirect
+        source: /privacy/
+        destination: "/?local=de&q=privacy"
+      - type: redirect
+        source: /de/privacy
+        destination: "/?local=de&q=privacy"
+      - type: redirect
+        source: /de/privacy/
+        destination: "/?local=de&q=privacy"
+      - type: redirect
+        source: /en/privacy
+        destination: "/?local=en&q=privacy"
+      - type: redirect
+        source: /en/privacy/
+        destination: "/?local=en&q=privacy"
+      - type: redirect
+        source: /datenschutzerklarung
+        destination: "/?local=de&q=privacy"
+      - type: redirect
+        source: /datenschutzerklarung/
+        destination: "/?local=de&q=privacy"
+      - type: redirect
+        source: /de/datenschutzerklarung
+        destination: "/?local=de&q=privacy"
+      - type: redirect
+        source: /de/datenschutzerklarung/
+        destination: "/?local=de&q=privacy"
+      - type: redirect
+        source: /en/datenschutzerklarung
+        destination: "/?local=en&q=privacy"
+      - type: redirect
+        source: /en/datenschutzerklarung/
+        destination: "/?local=en&q=privacy"
+      - type: redirect
+        source: /news
+        destination: "/?local=de&q=news"
+      - type: redirect
+        source: /news/
+        destination: "/?local=de&q=news"
+      - type: redirect
+        source: /de/news
+        destination: "/?local=de&q=news"
+      - type: redirect
+        source: /de/news/
+        destination: "/?local=de&q=news"
+      - type: redirect
+        source: /en/news
+        destination: "/?local=en&q=news"
+      - type: redirect
+        source: /en/news/
+        destination: "/?local=en&q=news"
+      - type: redirect
+        source: /aktuelles
+        destination: "/?local=de&q=news"
+      - type: redirect
+        source: /aktuelles/
+        destination: "/?local=de&q=news"
+      - type: redirect
+        source: /de/aktuelles
+        destination: "/?local=de&q=news"
+      - type: redirect
+        source: /de/aktuelles/
+        destination: "/?local=de&q=news"
+      - type: redirect
+        source: /en/aktuelles
+        destination: "/?local=en&q=news"
+      - type: redirect
+        source: /en/aktuelles/
+        destination: "/?local=en&q=news"
+      - type: redirect
+        source: /wedding
+        destination: "/?local=de&q=wedding"
+      - type: redirect
+        source: /wedding/
+        destination: "/?local=de&q=wedding"
+      - type: redirect
+        source: /de/wedding
+        destination: "/?local=de&q=wedding"
+      - type: redirect
+        source: /de/wedding/
+        destination: "/?local=de&q=wedding"
+      - type: redirect
+        source: /en/wedding
+        destination: "/?local=en&q=wedding"
+      - type: redirect
+        source: /en/wedding/
+        destination: "/?local=en&q=wedding"
+      - type: redirect
+        source: /ihre-hochzeit
+        destination: "/?local=de&q=wedding"
+      - type: redirect
+        source: /ihre-hochzeit/
+        destination: "/?local=de&q=wedding"
+      - type: redirect
+        source: /de/ihre-hochzeit
+        destination: "/?local=de&q=wedding"
+      - type: redirect
+        source: /de/ihre-hochzeit/
+        destination: "/?local=de&q=wedding"
+      - type: redirect
+        source: /en/ihre-hochzeit
+        destination: "/?local=en&q=wedding"
+      - type: redirect
+        source: /en/ihre-hochzeit/
+        destination: "/?local=en&q=wedding"
+      - type: redirect
+        source: /weddings
+        destination: "/?local=de&q=wedding"
+      - type: redirect
+        source: /weddings/
+        destination: "/?local=de&q=wedding"
+      - type: redirect
+        source: /de/weddings
+        destination: "/?local=de&q=wedding"
+      - type: redirect
+        source: /de/weddings/
+        destination: "/?local=de&q=wedding"
+      - type: redirect
+        source: /en/weddings
+        destination: "/?local=en&q=wedding"
+      - type: redirect
+        source: /en/weddings/
+        destination: "/?local=en&q=wedding"
+      - type: redirect
+        source: /corporate
+        destination: "/?local=de&q=corporate"
+      - type: redirect
+        source: /corporate/
+        destination: "/?local=de&q=corporate"
+      - type: redirect
+        source: /de/corporate
+        destination: "/?local=de&q=corporate"
+      - type: redirect
+        source: /de/corporate/
+        destination: "/?local=de&q=corporate"
+      - type: redirect
+        source: /en/corporate
+        destination: "/?local=en&q=corporate"
+      - type: redirect
+        source: /en/corporate/
+        destination: "/?local=en&q=corporate"
+      - type: redirect
+        source: /firmenevents
+        destination: "/?local=de&q=corporate"
+      - type: redirect
+        source: /firmenevents/
+        destination: "/?local=de&q=corporate"
+      - type: redirect
+        source: /de/firmenevents
+        destination: "/?local=de&q=corporate"
+      - type: redirect
+        source: /de/firmenevents/
+        destination: "/?local=de&q=corporate"
+      - type: redirect
+        source: /en/firmenevents
+        destination: "/?local=en&q=corporate"
+      - type: redirect
+        source: /en/firmenevents/
+        destination: "/?local=en&q=corporate"
+      - type: redirect
+        source: /corporate-events
+        destination: "/?local=de&q=corporate"
+      - type: redirect
+        source: /corporate-events/
+        destination: "/?local=de&q=corporate"
+      - type: redirect
+        source: /de/corporate-events
+        destination: "/?local=de&q=corporate"
+      - type: redirect
+        source: /de/corporate-events/
+        destination: "/?local=de&q=corporate"
+      - type: redirect
+        source: /en/corporate-events
+        destination: "/?local=en&q=corporate"
+      - type: redirect
+        source: /en/corporate-events/
+        destination: "/?local=en&q=corporate"
+      - type: redirect
+        source: /hotel
+        destination: "/?local=de&q=hotel"
+      - type: redirect
+        source: /hotel/
+        destination: "/?local=de&q=hotel"
+      - type: redirect
+        source: /de/hotel
+        destination: "/?local=de&q=hotel"
+      - type: redirect
+        source: /de/hotel/
+        destination: "/?local=de&q=hotel"
+      - type: redirect
+        source: /en/hotel
+        destination: "/?local=en&q=hotel"
+      - type: redirect
+        source: /en/hotel/
+        destination: "/?local=en&q=hotel"
+      - type: redirect
+        source: /hoteldekorationen
+        destination: "/?local=de&q=hotel"
+      - type: redirect
+        source: /hoteldekorationen/
+        destination: "/?local=de&q=hotel"
+      - type: redirect
+        source: /de/hoteldekorationen
+        destination: "/?local=de&q=hotel"
+      - type: redirect
+        source: /de/hoteldekorationen/
+        destination: "/?local=de&q=hotel"
+      - type: redirect
+        source: /en/hoteldekorationen
+        destination: "/?local=en&q=hotel"
+      - type: redirect
+        source: /en/hoteldekorationen/
+        destination: "/?local=en&q=hotel"
+      - type: redirect
+        source: /hotel-floristry
+        destination: "/?local=de&q=hotel"
+      - type: redirect
+        source: /hotel-floristry/
+        destination: "/?local=de&q=hotel"
+      - type: redirect
+        source: /de/hotel-floristry
+        destination: "/?local=de&q=hotel"
+      - type: redirect
+        source: /de/hotel-floristry/
+        destination: "/?local=de&q=hotel"
+      - type: redirect
+        source: /en/hotel-floristry
+        destination: "/?local=en&q=hotel"
+      - type: redirect
+        source: /en/hotel-floristry/
+        destination: "/?local=en&q=hotel"
+      - type: redirect
+        source: /funeral
+        destination: "/?local=de&q=funeral"
+      - type: redirect
+        source: /funeral/
+        destination: "/?local=de&q=funeral"
+      - type: redirect
+        source: /de/funeral
+        destination: "/?local=de&q=funeral"
+      - type: redirect
+        source: /de/funeral/
+        destination: "/?local=de&q=funeral"
+      - type: redirect
+        source: /en/funeral
+        destination: "/?local=en&q=funeral"
+      - type: redirect
+        source: /en/funeral/
+        destination: "/?local=en&q=funeral"
+      - type: redirect
+        source: /trauerfloristik
+        destination: "/?local=de&q=funeral"
+      - type: redirect
+        source: /trauerfloristik/
+        destination: "/?local=de&q=funeral"
+      - type: redirect
+        source: /de/trauerfloristik
+        destination: "/?local=de&q=funeral"
+      - type: redirect
+        source: /de/trauerfloristik/
+        destination: "/?local=de&q=funeral"
+      - type: redirect
+        source: /en/trauerfloristik
+        destination: "/?local=en&q=funeral"
+      - type: redirect
+        source: /en/trauerfloristik/
+        destination: "/?local=en&q=funeral"
+      - type: redirect
+        source: /funeral-flowers
+        destination: "/?local=de&q=funeral"
+      - type: redirect
+        source: /funeral-flowers/
+        destination: "/?local=de&q=funeral"
+      - type: redirect
+        source: /de/funeral-flowers
+        destination: "/?local=de&q=funeral"
+      - type: redirect
+        source: /de/funeral-flowers/
+        destination: "/?local=de&q=funeral"
+      - type: redirect
+        source: /en/funeral-flowers
+        destination: "/?local=en&q=funeral"
+      - type: redirect
+        source: /en/funeral-flowers/
+        destination: "/?local=en&q=funeral"
+      - type: redirect
+        source: /birthday
+        destination: "/?local=de&q=birthday"
+      - type: redirect
+        source: /birthday/
+        destination: "/?local=de&q=birthday"
+      - type: redirect
+        source: /de/birthday
+        destination: "/?local=de&q=birthday"
+      - type: redirect
+        source: /de/birthday/
+        destination: "/?local=de&q=birthday"
+      - type: redirect
+        source: /en/birthday
+        destination: "/?local=en&q=birthday"
+      - type: redirect
+        source: /en/birthday/
+        destination: "/?local=en&q=birthday"
+      - type: redirect
+        source: /geburtstage
+        destination: "/?local=de&q=birthday"
+      - type: redirect
+        source: /geburtstage/
+        destination: "/?local=de&q=birthday"
+      - type: redirect
+        source: /de/geburtstage
+        destination: "/?local=de&q=birthday"
+      - type: redirect
+        source: /de/geburtstage/
+        destination: "/?local=de&q=birthday"
+      - type: redirect
+        source: /en/geburtstage
+        destination: "/?local=en&q=birthday"
+      - type: redirect
+        source: /en/geburtstage/
+        destination: "/?local=en&q=birthday"
+      - type: redirect
+        source: /birthdays
+        destination: "/?local=de&q=birthday"
+      - type: redirect
+        source: /birthdays/
+        destination: "/?local=de&q=birthday"
+      - type: redirect
+        source: /de/birthdays
+        destination: "/?local=de&q=birthday"
+      - type: redirect
+        source: /de/birthdays/
+        destination: "/?local=de&q=birthday"
+      - type: redirect
+        source: /en/birthdays
+        destination: "/?local=en&q=birthday"
+      - type: redirect
+        source: /en/birthdays/
+        destination: "/?local=en&q=birthday"
+      - type: redirect
+        source: /everyday
+        destination: "/?local=de&q=everyday"
+      - type: redirect
+        source: /everyday/
+        destination: "/?local=de&q=everyday"
+      - type: redirect
+        source: /de/everyday
+        destination: "/?local=de&q=everyday"
+      - type: redirect
+        source: /de/everyday/
+        destination: "/?local=de&q=everyday"
+      - type: redirect
+        source: /en/everyday
+        destination: "/?local=en&q=everyday"
+      - type: redirect
+        source: /en/everyday/
+        destination: "/?local=en&q=everyday"
+      - type: redirect
+        source: /blumen-einfach-nur-so
+        destination: "/?local=de&q=everyday"
+      - type: redirect
+        source: /blumen-einfach-nur-so/
+        destination: "/?local=de&q=everyday"
+      - type: redirect
+        source: /de/blumen-einfach-nur-so
+        destination: "/?local=de&q=everyday"
+      - type: redirect
+        source: /de/blumen-einfach-nur-so/
+        destination: "/?local=de&q=everyday"
+      - type: redirect
+        source: /en/blumen-einfach-nur-so
+        destination: "/?local=en&q=everyday"
+      - type: redirect
+        source: /en/blumen-einfach-nur-so/
+        destination: "/?local=en&q=everyday"
+      - type: redirect
+        source: /flowers-just-because
+        destination: "/?local=de&q=everyday"
+      - type: redirect
+        source: /flowers-just-because/
+        destination: "/?local=de&q=everyday"
+      - type: redirect
+        source: /de/flowers-just-because
+        destination: "/?local=de&q=everyday"
+      - type: redirect
+        source: /de/flowers-just-because/
+        destination: "/?local=de&q=everyday"
+      - type: redirect
+        source: /en/flowers-just-because
+        destination: "/?local=en&q=everyday"
+      - type: redirect
+        source: /en/flowers-just-because/
+        destination: "/?local=en&q=everyday"
+      - type: redirect
+        source: /chandelier
+        destination: "/?local=de&q=chandelier"
+      - type: redirect
+        source: /chandelier/
+        destination: "/?local=de&q=chandelier"
+      - type: redirect
+        source: /de/chandelier
+        destination: "/?local=de&q=chandelier"
+      - type: redirect
+        source: /de/chandelier/
+        destination: "/?local=de&q=chandelier"
+      - type: redirect
+        source: /en/chandelier
+        destination: "/?local=en&q=chandelier"
+      - type: redirect
+        source: /en/chandelier/
+        destination: "/?local=en&q=chandelier"
+      - type: redirect
+        source: /kristallleuchter
+        destination: "/?local=de&q=chandelier"
+      - type: redirect
+        source: /kristallleuchter/
+        destination: "/?local=de&q=chandelier"
+      - type: redirect
+        source: /de/kristallleuchter
+        destination: "/?local=de&q=chandelier"
+      - type: redirect
+        source: /de/kristallleuchter/
+        destination: "/?local=de&q=chandelier"
+      - type: redirect
+        source: /en/kristallleuchter
+        destination: "/?local=en&q=chandelier"
+      - type: redirect
+        source: /en/kristallleuchter/
+        destination: "/?local=en&q=chandelier"
+      - type: redirect
+        source: /crystal-chandeliers
+        destination: "/?local=de&q=chandelier"
+      - type: redirect
+        source: /crystal-chandeliers/
+        destination: "/?local=de&q=chandelier"
+      - type: redirect
+        source: /de/crystal-chandeliers
+        destination: "/?local=de&q=chandelier"
+      - type: redirect
+        source: /de/crystal-chandeliers/
+        destination: "/?local=de&q=chandelier"
+      - type: redirect
+        source: /en/crystal-chandeliers
+        destination: "/?local=en&q=chandelier"
+      - type: redirect
+        source: /en/crystal-chandeliers/
+        destination: "/?local=en&q=chandelier"
+      - type: redirect
+        source: /decor
+        destination: "/?local=de&q=decor"
+      - type: redirect
+        source: /decor/
+        destination: "/?local=de&q=decor"
+      - type: redirect
+        source: /de/decor
+        destination: "/?local=de&q=decor"
+      - type: redirect
+        source: /de/decor/
+        destination: "/?local=de&q=decor"
+      - type: redirect
+        source: /en/decor
+        destination: "/?local=en&q=decor"
+      - type: redirect
+        source: /en/decor/
+        destination: "/?local=en&q=decor"
+      - type: redirect
+        source: /dekorationen
+        destination: "/?local=de&q=decor"
+      - type: redirect
+        source: /dekorationen/
+        destination: "/?local=de&q=decor"
+      - type: redirect
+        source: /de/dekorationen
+        destination: "/?local=de&q=decor"
+      - type: redirect
+        source: /de/dekorationen/
+        destination: "/?local=de&q=decor"
+      - type: redirect
+        source: /en/dekorationen
+        destination: "/?local=en&q=decor"
+      - type: redirect
+        source: /en/dekorationen/
+        destination: "/?local=en&q=decor"
+      - type: redirect
+        source: /decorations
+        destination: "/?local=de&q=decor"
+      - type: redirect
+        source: /decorations/
+        destination: "/?local=de&q=decor"
+      - type: redirect
+        source: /de/decorations
+        destination: "/?local=de&q=decor"
+      - type: redirect
+        source: /de/decorations/
+        destination: "/?local=de&q=decor"
+      - type: redirect
+        source: /en/decorations
+        destination: "/?local=en&q=decor"
+      - type: redirect
+        source: /en/decorations/
+        destination: "/?local=en&q=decor"

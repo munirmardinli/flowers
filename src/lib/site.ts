@@ -1,8 +1,14 @@
 import type { BusinessHours, BusinessInfo } from "@/modular/types";
 
-export const SITE_URL = "https://www.blumenknorr.de";
+export const SITE_URL = readSiteUrl();
 export const SITE_AUTHOR = "Munir Mardinli";
 export const SITE_AUTHOR_URL = "https://munir.mardinli.dev";
+
+function readSiteUrl(): string {
+  const value = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (!value) return "https://www.blumenknorr.de";
+  return value.replace(/\/$/, "");
+}
 
 export const business: BusinessInfo = {
   name: "Blumen Knorr",

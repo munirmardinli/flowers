@@ -49,14 +49,7 @@ const SERVICE_PATHS: Record<string, string> = {
   decorations: "decor",
 };
 
-const ALLOWED_HOSTS = new Set([
-  "localhost",
-  "127.0.0.1",
-  "::1",
-  "blumenknorr.de",
-  "www.blumenknorr.de",
-  process.env.NEXT_PUBLIC_SITE_URL,
-]);
+const ALLOWED_HOSTS = allowedHosts();
 
 export function proxy(request: NextRequest) {
   const host = requestHost(request);
@@ -74,9 +67,49 @@ export function proxy(request: NextRequest) {
   return response;
 }
 
+function allowedHosts(): Set<string> {
+  const hosts = new Set([
+    "localhost",
+    "127.0.0.1",
+    "::1",
+    "blumenknorr.de",
+    "www.blumenknorr.de",
+    "aldo.mardinli.dev",
+    "www.aldo.mardinli.dev",
+  ]);
+
+  const siteHost = hostnameFromSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+  if (siteHost) {
+    hosts.add(siteHost);
+    if (!siteHost.startsWith("www.")) {
+      hosts.add(`www.${siteHost}`);
+    }
+  }
+
+  return hosts;
+}
+
+function hostnameFromSiteUrl(value: string | undefined): string | null {
+  if (!value) return null;
+  try {
+    const url = value.includes("://")
+      ? new URL(value)
+      : new URL(`https://${value}`);
+    return url.hostname.toLowerCase();
+  } catch {
+    return null;
+  }
+}
+
 function requestHost(request: NextRequest): string {
-  const raw = request.headers.get("host") ?? request.nextUrl.host;
-  return raw.split(":")[0]?.toLowerCase() ?? "";
+  const raw = (request.headers.get("host") ?? request.nextUrl.host)
+    .trim()
+    .toLowerCase();
+  if (raw.startsWith("[")) {
+    const end = raw.indexOf("]");
+    return end > 0 ? raw.slice(1, end) : raw;
+  }
+  return raw.split(":")[0] ?? "";
 }
 
 function shouldBlockHost(host: string): boolean {
