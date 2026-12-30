@@ -7,13 +7,11 @@ import { PageContainer } from "@/components/ui/PageContainer";
 import { NavLink } from "@/components/ui/NavLink";
 import { getViewHref } from "@/lib/view";
 
-interface NewsBarProps {
+export function NewsBar({ locale, dict, item }: {
   locale: Locale;
   dict: Dictionary;
   item: NewsItem;
-}
-
-export function NewsBar({ locale, dict, item }: NewsBarProps) {
+}) {
   return (
     <Box
       id="news"

@@ -22,11 +22,6 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { getViewHref, isHomePath } from "@/lib/view";
 import { business } from "@/lib/site";
 
-interface SiteHeaderProps {
-  locale: Locale;
-  dict: Dictionary;
-}
-
 function navButtonSx(active: boolean) {
   return {
     whiteSpace: "nowrap" as const,
@@ -42,7 +37,7 @@ function navButtonSx(active: boolean) {
   };
 }
 
-export function SiteHeader({ locale, dict }: SiteHeaderProps) {
+export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const pathname = usePathname();
   const { view } = useSite();
   const [open, setOpen] = useState(false);
@@ -112,7 +107,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
             <Box
               sx={{
                 width: 48,
-                height: 54,
+                height: 53,
                 borderRadius: "14px",
                 overflow: "hidden",
                 flexShrink: 0,
@@ -125,8 +120,9 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               <Image
                 src="/images/logo.webp"
                 alt=""
-                width={48}
-                height={54}
+                width={440}
+                height={486}
+                style={{ width: "100%", height: "auto" }}
               />
             </Box>
             <Box sx={{ display: { xs: "none", md: "block" }, minWidth: 0 }}>

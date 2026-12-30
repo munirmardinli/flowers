@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   trailingSlash: true,
   devIndicators: false,
+  agentRules: false,
   pageExtensions: ["ts", "tsx", "md"],
   images: {
     unoptimized: true,
@@ -18,6 +19,9 @@ const nextConfig: NextConfig = {
             exclude: ["error", "warn"],
           }
         : false,
+  },
+  experimental: {
+    agentUpgrade: false,
   },
 };
 

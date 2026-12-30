@@ -6,6 +6,7 @@ import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
+
 import type { Dictionary, Locale, SocialKey } from "@/modular/types";
 import { OpeningHours } from "@/components/sections/OpeningHours";
 import { NavLink } from "@/components/ui/NavLink";
@@ -14,17 +15,12 @@ import { footerConfig, getVisibleSocialLinks } from "@/lib/footer";
 import { SITE_AUTHOR_URL, business } from "@/lib/site";
 import { getViewHref } from "@/lib/view";
 
-interface SiteFooterProps {
-  locale: Locale;
-  dict: Dictionary;
-}
-
 const socialIcons: Record<SocialKey, typeof FacebookRoundedIcon> = {
   facebook: FacebookRoundedIcon,
   instagram: InstagramIcon,
 };
 
-export function SiteFooter({ locale, dict }: SiteFooterProps) {
+export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const socialLinks = getVisibleSocialLinks();
 
   return (
