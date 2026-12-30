@@ -1,0 +1,33 @@
+#previews:
+#  generation: automatic
+
+services:
+ - type: web
+   name: cosmetic
+   repo: https://github.com/munirmardinli/cosmetic
+   branch: main
+   runtime: static
+   buildCommand: npm ci && npm run build
+   staticPublishPath: out
+   pullRequestPreviewsEnabled: false
+   autoDeploy: true
+   #ipAllowList: []
+   renderSubdomainPolicy: disabled
+   domains:
+     - cosmetic.mardinli.dev
+   envVars:
+   - key: NEXT_PUBLIC_SITE_URL
+     value: https://cosmetic.mardinli.dev
+   - key: NEXT_PUBLIC_DEFAULT_LOCALE
+     value: de
+   - key: IS_COMMENTAR_ACTIVE
+     value: 0
+   - key: TURBO_TELEMETRY_DISABLED
+     value: 1
+   headers:
+     - path: /*
+       name: X-Frame-Options
+       value: DENY
+     - path: /*
+       name: X-Content-Type-Options
+       value: nosniff

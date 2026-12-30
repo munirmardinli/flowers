@@ -12,8 +12,8 @@ export function GET() {
       <title>${escapeXml(item.title)}</title>
       <link>${SITE_URL}/?local=de&amp;q=news</link>
       <guid>${SITE_URL}/?local=de&amp;q=news#${item.id}</guid>
-      <pubDate>${new Date(item.date).toUTCString()}</pubDate>
-      <description>${escapeXml(item.body.join(" "))}</description>
+      <pubDate>${new Date(`${item.published}T00:00:00`).toUTCString()}</pubDate>
+      <description>${escapeXml([...item.paragraphs, ...item.bullets].join(" "))}</description>
     </item>`,
     )
     .join("");

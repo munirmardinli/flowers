@@ -116,8 +116,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                 borderRadius: "14px",
                 overflow: "hidden",
                 flexShrink: 0,
-                border: "1px solid",
-                borderColor: "logo.blush",
+                border: "2px solid",
+                borderColor: "primary.main",
+                boxShadow: (theme) =>
+                  `0 0 0 2px ${theme.palette.mode === "dark" ? "rgba(228,184,200,0.28)" : "rgba(142,74,98,0.18)"}`,
               }}
             >
               <Image

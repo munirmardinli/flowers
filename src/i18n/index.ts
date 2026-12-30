@@ -7,6 +7,7 @@ import type {
 } from "@/modular/types";
 import { de } from "./de";
 import { en } from "./en";
+import { loadNews } from "./load-news";
 import { loadServices } from "./load-services";
 
 const dictionaries: Record<Locale, DictionaryBase> = { de, en };
@@ -15,6 +16,7 @@ export function getDictionary(locale: Locale): Dictionary {
   return {
     ...dictionaries[locale],
     services: loadServices(locale),
+    news: loadNews(locale),
   };
 }
 

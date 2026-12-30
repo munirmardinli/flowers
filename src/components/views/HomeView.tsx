@@ -3,20 +3,17 @@ import { PageContainer } from "@/components/ui/PageContainer";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import type { PageViewProps } from "@/modular/types";
-import { CallButton } from "@/components/ui/CallButton";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { Surface } from "@/components/ui/Surface";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { Gallery } from "@/components/sections/Gallery";
-import { OpeningHours } from "@/components/sections/OpeningHours";
 import { ServiceGrid } from "@/components/sections/ServiceGrid";
 import { JsonLd } from "@/lib/JsonLd";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { getViewHref } from "@/lib/view";
 import { faqJsonLd } from "@/lib/schema";
 import { flowerServiceIds, moreServiceIds } from "@/lib/service-groups";
-import { business } from "@/lib/site";
 
 export function HomeView({ locale, dict }: PageViewProps) {
   const flowerServices = dict.services.filter((service) =>
@@ -89,65 +86,20 @@ export function HomeView({ locale, dict }: PageViewProps) {
       </Box>
 
       <PageContainer sx={{ py: { xs: 6, md: 9 } }}>
-        <Box
-          sx={{
-            display: "grid",
-            gap: 3,
-            gridTemplateColumns: { xs: "1fr", md: "1.35fr 0.85fr" },
-            alignItems: "stretch",
-          }}
-        >
-          <Surface>
-            <Typography
-              sx={{
-                mb: 1,
-                color: "primary.main",
-                fontWeight: 700,
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-                fontSize: 12,
-              }}
-            >
-              {dict.brand.name}
+        <Surface sx={{ width: "100%" }}>
+          <Typography variant="h3" component="h2" sx={{ mb: 2 }}>
+            {dict.home.introTitle}
+          </Typography>
+          {dict.home.introBody.map((paragraph) => (
+            <Typography key={paragraph} color="text.secondary" sx={{ mb: 2, fontSize: 18 }}>
+              {paragraph}
             </Typography>
-            <Typography variant="h3" component="h2" sx={{ mb: 2 }}>
-              {dict.home.introTitle}
-            </Typography>
-            {dict.home.introBody.map((paragraph) => (
-              <Typography key={paragraph} color="text.secondary" sx={{ mb: 2, fontSize: 18 }}>
-                {paragraph}
-              </Typography>
-            ))}
-          </Surface>
-          <Surface
-            sx={{
-              bgcolor: "inverse.main",
-              color: "inverse.contrastText",
-              borderColor: "transparent",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-            }}
-          >
-            <OpeningHours dict={dict} inverted />
-            <Box sx={{ mt: 3 }}>
-              <Typography sx={{ opacity: 0.8 }}>
-                {business.street}, {business.postalCode} {business.city}
-              </Typography>
-              <Box sx={{ mt: 2 }}>
-                <CallButton
-                  inverted
-                  label={`${dict.nav.call} ${business.phoneDisplay}`}
-                />
-              </Box>
-            </Box>
-          </Surface>
-        </Box>
+          ))}
+        </Surface>
       </PageContainer>
 
       <ServiceGrid
         locale={locale}
-        eyebrow={dict.nav.services}
         title={dict.home.flowersTitle}
         categoryLabel={dict.home.flowersTitle}
         services={flowerServices}

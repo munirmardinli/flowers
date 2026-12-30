@@ -22,6 +22,7 @@ import { LinkButton } from "@/components/ui/LinkButton";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { SkipLinks } from "@/components/ui/SkipLinks";
 import { JsonLd } from "@/lib/JsonLd";
+import { splitNews, todayIso } from "@/lib/news";
 import { floristJsonLd } from "@/lib/schema";
 import {
   LOCALE_STORAGE_KEY,
@@ -104,6 +105,12 @@ function SiteFrame({
   syncDocument = true,
 }: SiteFrameProps) {
   const dict = dictionaries[locale];
+  const today = useSyncExternalStore(
+    () => () => undefined,
+    todayIso,
+    todayIso,
+  );
+  const currentNews = splitNews(dict.news ?? [], today).current[0];
 
   useEffect(() => {
     if (!syncDocument) return;
@@ -116,8 +123,8 @@ function SiteFrame({
       <SkipLinks dict={dict} />
       <JsonLd data={floristJsonLd(locale, dict)} />
       <Box sx={{ position: "sticky", top: 0, zIndex: 1100 }}>
-        {dict.news[0] ? (
-          <NewsBar locale={locale} dict={dict} item={dict.news[0]} />
+        {currentNews ? (
+          <NewsBar locale={locale} dict={dict} item={currentNews} />
         ) : null}
         <SiteHeader locale={locale} dict={dict} />
       </Box>

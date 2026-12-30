@@ -87,9 +87,15 @@ export interface FaqItem {
 
 export interface NewsItem {
   id: string;
-  date: string;
   title: string;
-  body: string[];
+  teaser: string;
+  author: string;
+  published: string;
+  validUntil: string;
+  image: string;
+  imageAlt: string;
+  paragraphs: string[];
+  bullets: string[];
 }
 
 export interface ServiceSection {
@@ -254,6 +260,26 @@ export interface Dictionary {
     seo: SeoFields;
     title: string;
     lead: string;
+    currentTitle: string;
+    currentLead: string;
+    archiveTitle: string;
+    archiveLead: string;
+    archiveBadge: string;
+    publishedBy: string;
+    publishedOn: string;
+    validUntil: string;
+    emptyCurrent: string;
+    emptyArchive: string;
+    filterMonth: string;
+    filterYear: string;
+    allMonths: string;
+    allYears: string;
+    allItems: string;
+    currentBadge: string;
+    sidebarCurrent: string;
+    sidebarCurrentLead: string;
+    sidebarArchiveLead: string;
+    emptyFilter: string;
   };
   hours: OpeningHoursCopy;
   form: ContactFormCopy;
@@ -277,7 +303,7 @@ export interface Dictionary {
   gallery: GalleryImage[];
 }
 
-export type DictionaryBase = Omit<Dictionary, "services">;
+export type DictionaryBase = Omit<Dictionary, "services" | "news">;
 
 export interface PageViewProps {
   locale: Locale;
