@@ -52,6 +52,11 @@ const defaultFonts: ThemeFonts = {
 const logoBlush = "#E4B8C8";
 const logoInk = "#1A1214";
 
+export const themeColors = {
+  light: "#F8F1F4",
+  dark: "#140F12",
+} as const;
+
 export function createAppTheme(
   mode: PaletteMode,
   fonts: ThemeFonts = defaultFonts,
@@ -72,7 +77,7 @@ export function createAppTheme(
         contrastText: light ? "#FFF8FA" : logoInk,
       },
       background: {
-        default: light ? "#F8F1F4" : "#140F12",
+        default: light ? themeColors.light : themeColors.dark,
         paper: light ? "rgba(255,248,250,0.86)" : "rgba(32,24,28,0.86)",
       },
       text: {

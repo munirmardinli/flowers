@@ -43,7 +43,7 @@ export const de: DictionaryBase = {
         "Hochzeitsfloristik",
         "Trauerfloristik Gütersloh",
       ],
-      ogImage: "/images/hero-shop.jpg",
+      ogImage: "/images/og.jpg",
     },
     heroEyebrow: "Feuerbornstraße 22 · Gütersloh",
     heroTitle: "Wenn Floristik auf Ambiente trifft",

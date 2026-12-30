@@ -10,7 +10,6 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { Gallery } from "@/components/sections/Gallery";
 import { ServiceGrid } from "@/components/sections/ServiceGrid";
 import { JsonLd } from "@/lib/JsonLd";
-import { MediaImage } from "@/components/ui/MediaImage";
 import { getViewHref } from "@/lib/view";
 import { faqJsonLd } from "@/lib/schema";
 import { flowerServiceIds, moreServiceIds } from "@/lib/service-groups";
@@ -26,14 +25,32 @@ export function HomeView({ locale, dict }: PageViewProps) {
   return (
     <>
       <JsonLd data={faqJsonLd(dict)} />
-      <Box sx={{ position: "relative", minHeight: { xs: 560, md: 720 } }}>
-        <MediaImage
-          src="/images/hero-shop.jpg"
-          alt={dict.home.galleryTitle}
-          priority
-          sizes="100vw"
-          height={{ xs: 560, md: 720 }}
-        />
+      <Box sx={{ position: "relative", height: { xs: 560, md: 720 }, overflow: "hidden" }}>
+        <Box
+          component="picture"
+          sx={{
+            display: "block",
+            height: "100%",
+            "& img": { objectFit: "cover" },
+          }}
+        >
+          <source
+            media="(max-width: 900px)"
+            srcSet="/images/hero-lcp-800.webp"
+            type="image/webp"
+          />
+          <source srcSet="/images/hero-lcp-1600.webp" type="image/webp" />
+          <Box
+            component="img"
+            src="/images/hero-lcp-1600.webp"
+            alt={dict.home.galleryTitle}
+            width={1600}
+            height={900}
+            fetchPriority="high"
+            decoding="async"
+            sx={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
+          />
+        </Box>
         <Box
           sx={{
             position: "absolute",

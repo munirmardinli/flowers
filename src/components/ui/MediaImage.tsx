@@ -26,7 +26,7 @@ export function MediaImage({
         "& img": { objectFit: "cover" },
       }}
     >
-      <Image src={src} alt={alt} fill priority={priority} sizes={sizes} />
+      <Image src={src} alt={alt} fill priority={priority} sizes={sizes} decoding="async" />
     </Box>
   );
 }

@@ -12,7 +12,7 @@ export function floristJsonLd(locale: Locale, dict: Dictionary) {
     "@context": "https://schema.org",
     "@type": "Florist",
     name: business.name,
-    image: `${SITE_URL}/images/hero-shop.jpg`,
+    image: `${SITE_URL}/images/og.jpg`,
     url: SITE_URL,
     telephone: "+4952415057815",
     email: business.email,

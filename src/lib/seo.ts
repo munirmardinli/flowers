@@ -46,7 +46,14 @@ export function buildMetadata({
       siteName: business.name,
       title: seo.title,
       description: seo.description,
-      images: [{ url: seo.ogImage, alt: dict.brand.name }],
+      images: [
+        {
+          url: seo.ogImage,
+          alt: dict.brand.name,
+          width: 1200,
+          height: 630,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -91,7 +98,7 @@ export function floristJsonLd(locale: Locale) {
     "@context": "https://schema.org",
     "@type": "Florist",
     name: business.name,
-    image: `${SITE_URL}/images/hero-shop.jpg`,
+    image: `${SITE_URL}/images/og.jpg`,
     url: SITE_URL,
     telephone: "+4952415057815",
     email: business.email,

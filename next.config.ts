@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: false,
   reactStrictMode: true,
   trailingSlash: true,
+  devIndicators: false,
+  pageExtensions: ["ts", "tsx", "md"],
   images: {
     unoptimized: true,
   },

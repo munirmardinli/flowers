@@ -43,7 +43,7 @@ export const en: DictionaryBase = {
         "wedding flowers",
         "funeral flowers Gütersloh",
       ],
-      ogImage: "/images/hero-shop.jpg",
+      ogImage: "/images/og.jpg",
     },
     heroEyebrow: "Feuerbornstraße 22 · Gütersloh",
     heroTitle: "Where floristry meets atmosphere",

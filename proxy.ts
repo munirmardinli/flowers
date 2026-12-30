@@ -163,6 +163,6 @@ function applySecurityHeaders(response: NextResponse) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|images|feed.xml|sitemap.xml|robots.txt).*)",
+    "/((?!_next/static|_next/image|favicon|images|feed.xml|sitemap.xml|robots.txt|manifest.webmanifest).*)",
   ],
 };
