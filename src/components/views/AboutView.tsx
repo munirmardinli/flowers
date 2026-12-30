@@ -14,13 +14,13 @@ const valueIcons = [HandymanRoundedIcon, WeekendRoundedIcon, FavoriteRoundedIcon
 export function AboutView({ locale, dict }: PageViewProps) {
   return (
     <>
-      <Breadcrumbs locale={locale} dict={dict} items={[{ label: dict.nav.about }]} />
       <PageHero
         title={dict.about.title}
         lead={dict.about.lead}
         image="/images/shop.jpg"
         imageAlt={dict.about.title}
       />
+      <Breadcrumbs locale={locale} dict={dict} items={[{ label: dict.nav.about }]} />
       <PageContainer sx={{ py: { xs: 5, md: 8 } }}>
         <Box sx={{ width: "100%", mb: { xs: 5, md: 7 } }}>
           {dict.about.body.map((paragraph) => (

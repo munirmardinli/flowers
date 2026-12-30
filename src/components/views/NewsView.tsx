@@ -8,8 +8,8 @@ import { Surface } from "@/components/ui/Surface";
 export function NewsView({ locale, dict }: PageViewProps) {
   return (
     <>
-      <Breadcrumbs locale={locale} dict={dict} items={[{ label: dict.nav.news }]} />
       <PageHero title={dict.newsPage.title} lead={dict.newsPage.lead} />
+      <Breadcrumbs locale={locale} dict={dict} items={[{ label: dict.nav.news }]} />
       <PageContainer sx={{ py: { xs: 5, md: 7 } }}>
         {dict.news.map((item) => (
           <Surface key={item.id} sx={{ mb: 2 }}>

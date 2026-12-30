@@ -9,8 +9,8 @@ export function FaqView({ locale, dict }: PageViewProps) {
   return (
     <>
       <JsonLd data={faqJsonLd(dict)} />
-      <Breadcrumbs locale={locale} dict={dict} items={[{ label: dict.nav.faq }]} />
       <PageHero title={dict.faqPage.title} lead={dict.faqPage.lead} />
+      <Breadcrumbs locale={locale} dict={dict} items={[{ label: dict.nav.faq }]} />
       <FaqSection items={dict.faqs} />
     </>
   );

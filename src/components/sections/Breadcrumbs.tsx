@@ -3,6 +3,7 @@ import NavigateNextRoundedIcon from "@mui/icons-material/NavigateNextRounded";
 import Box from "@mui/material/Box";
 import MuiBreadcrumbs from "@mui/material/Breadcrumbs";
 import Typography from "@mui/material/Typography";
+import type { ReactNode } from "react";
 import type { Dictionary, Locale } from "@/modular/types";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { NavLink } from "@/components/ui/NavLink";
@@ -17,6 +18,7 @@ interface BreadcrumbsProps {
   locale: Locale;
   dict: Dictionary;
   items: Crumb[];
+  trailing?: ReactNode;
 }
 
 const crumbLinkSx = {
@@ -36,10 +38,19 @@ const crumbLinkSx = {
   },
 } as const;
 
-export function Breadcrumbs({ locale, dict, items }: BreadcrumbsProps) {
+export function Breadcrumbs({ locale, dict, items, trailing }: BreadcrumbsProps) {
   return (
-    <Box sx={{ pt: 2.5 }}>
+    <Box sx={{ pt: 2.5, pb: trailing ? 1 : 0 }}>
       <PageContainer>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: { xs: "stretch", md: "center" },
+            justifyContent: "space-between",
+            gap: 1.5,
+            flexDirection: { xs: "column", md: "row" },
+          }}
+        >
         <Box
           sx={{
             display: "inline-flex",
@@ -89,6 +100,8 @@ export function Breadcrumbs({ locale, dict, items }: BreadcrumbsProps) {
               );
             })}
           </MuiBreadcrumbs>
+        </Box>
+        {trailing}
         </Box>
       </PageContainer>
     </Box>

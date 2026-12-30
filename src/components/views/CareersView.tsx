@@ -21,8 +21,8 @@ export function CareersView({ locale, dict }: PageViewProps) {
 
   return (
     <>
-      <Breadcrumbs locale={locale} dict={dict} items={[{ label: dict.nav.careers }]} />
       <PageHero title={dict.careers.title} lead={dict.careers.lead} />
+      <Breadcrumbs locale={locale} dict={dict} items={[{ label: dict.nav.careers }]} />
       <PageContainer sx={{ py: { xs: 4, md: 6 } }}>
         <Card
           variant="outlined"

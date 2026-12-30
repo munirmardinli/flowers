@@ -167,6 +167,8 @@ export interface Dictionary {
     menu: string;
     close: string;
     language: string;
+    languageDe: string;
+    languageEn: string;
     themeLight: string;
     themeDark: string;
     call: string;
@@ -198,6 +200,8 @@ export interface Dictionary {
     title: string;
     lead: string;
     relatedTitle: string;
+    filterAll: string;
+    filterLabel: string;
   };
   about: {
     seo: SeoFields;

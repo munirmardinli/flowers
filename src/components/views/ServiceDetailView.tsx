@@ -39,6 +39,13 @@ export function ServiceDetailView({
     <>
       <JsonLd data={serviceJsonLd(locale, service)} />
       <JsonLd data={serviceBreadcrumbs(locale, dict, service)} />
+      <PageHero
+        eyebrow={categoryLabel}
+        title={service.title}
+        lead={service.intro}
+        image={service.image}
+        imageAlt={service.imageAlt}
+      />
       <Breadcrumbs
         locale={locale}
         dict={dict}
@@ -47,13 +54,6 @@ export function ServiceDetailView({
           { label: categoryLabel, href: servicesHref },
           { label: service.title },
         ]}
-      />
-      <PageHero
-        eyebrow={categoryLabel}
-        title={service.title}
-        lead={service.intro}
-        image={service.image}
-        imageAlt={service.imageAlt}
       />
       <PageContainer sx={{ py: { xs: 5, md: 8 } }}>
         <Box

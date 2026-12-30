@@ -159,13 +159,23 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               </Button>
             ))}
             <ThemeToggle lightLabel={dict.nav.themeLight} darkLabel={dict.nav.themeDark} />
-            <LanguageSwitch locale={locale} label={dict.nav.language} />
+            <LanguageSwitch
+              locale={locale}
+              label={dict.nav.language}
+              languageDe={dict.nav.languageDe}
+              languageEn={dict.nav.languageEn}
+            />
             <CallButton label={callLabel} />
           </Stack>
 
           <Box sx={{ display: { xs: "flex", lg: "none" }, alignItems: "center", gap: 0.75 }}>
             <ThemeToggle lightLabel={dict.nav.themeLight} darkLabel={dict.nav.themeDark} />
-            <LanguageSwitch locale={locale} label={dict.nav.language} />
+            <LanguageSwitch
+              locale={locale}
+              label={dict.nav.language}
+              languageDe={dict.nav.languageDe}
+              languageEn={dict.nav.languageEn}
+            />
             <CallButton label={callLabel} />
             <IconButton
               aria-label={dict.nav.menu}

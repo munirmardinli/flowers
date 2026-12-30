@@ -74,7 +74,7 @@ export function PageHero({
   }
 
   return (
-    <Box sx={{ pt: { xs: 5, md: 8 }, pb: { xs: 2, md: 3 } }}>
+    <Box sx={{ pt: { xs: 4, md: 6 }, pb: { xs: 1, md: 1.5 } }}>
       <PageContainer>
         {eyebrow ? (
           <Typography

@@ -20,7 +20,9 @@ export const de: DictionaryBase = {
     privacy: "Datenschutz",
     menu: "Menü öffnen",
     close: "Menü schließen",
-    language: "English",
+    language: "Sprache wählen",
+    languageDe: "Deutsch",
+    languageEn: "Englisch",
     themeLight: "Helles Design",
     themeDark: "Dunkles Design",
     call: "Anrufen",
@@ -79,6 +81,8 @@ export const de: DictionaryBase = {
     title: "Unsere Leistungen",
     lead: "Von der kleinen Aufmerksamkeit bis zur kompletten Eventgestaltung: Wir beraten persönlich und setzen Ihre Ideen floral und dekorativ um.",
     relatedTitle: "Weitere Leistungen",
+    filterAll: "Alle",
+    filterLabel: "Leistungen filtern",
   },
   about: {
     seo: {

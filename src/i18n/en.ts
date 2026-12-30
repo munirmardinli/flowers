@@ -20,7 +20,9 @@ export const en: DictionaryBase = {
     privacy: "Privacy",
     menu: "Open menu",
     close: "Close menu",
-    language: "Deutsch",
+    language: "Choose language",
+    languageDe: "German",
+    languageEn: "English",
     themeLight: "Light theme",
     themeDark: "Dark theme",
     call: "Call",
@@ -75,6 +77,8 @@ export const en: DictionaryBase = {
     title: "Our services",
     lead: "From a small gesture to full event styling: we advise in person and bring your ideas to life with flowers and décor.",
     relatedTitle: "More services",
+    filterAll: "All",
+    filterLabel: "Filter services",
   },
   about: {
     seo: {

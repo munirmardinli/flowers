@@ -17,8 +17,8 @@ export function LegalView({ locale, dict, kind }: LegalViewProps) {
 
   return (
     <>
-      <Breadcrumbs locale={locale} dict={dict} items={[{ label: navLabel }]} />
       <PageHero title={content.title} />
+      <Breadcrumbs locale={locale} dict={dict} items={[{ label: navLabel }]} />
       <PageContainer sx={{ py: { xs: 5, md: 7 } }}>
         {content.sections.map((section) => (
           <BoxSection key={section.heading} heading={section.heading} paragraphs={section.paragraphs} />

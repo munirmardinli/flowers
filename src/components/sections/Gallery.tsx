@@ -7,7 +7,7 @@ import { PageContainer } from "@/components/ui/PageContainer";
 import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import type { GalleryCopy, GalleryImage } from "@/modular/types";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -21,6 +21,7 @@ interface GalleryProps {
 
 export function Gallery({ title, lead, images, copy }: GalleryProps) {
   const [active, setActive] = useState(0);
+  const regionRef = useRef<HTMLDivElement>(null);
   const current = images[active];
 
   if (!current) return null;
@@ -38,10 +39,38 @@ export function Gallery({ title, lead, images, copy }: GalleryProps) {
     setActive(index);
   }
 
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      event.preventDefault();
+      show(active + 1);
+      return;
+    }
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      event.preventDefault();
+      show(active - 1);
+      return;
+    }
+    if (event.key === "Home") {
+      event.preventDefault();
+      setActive(0);
+      return;
+    }
+    if (event.key === "End") {
+      event.preventDefault();
+      setActive(images.length - 1);
+    }
+  }
+
   return (
     <PageContainer sx={{ py: { xs: 6, md: 9 } }}>
       <SectionHeading title={title} lead={lead} />
       <Box
+        ref={regionRef}
+        role="region"
+        tabIndex={0}
+        aria-roledescription="carousel"
+        aria-label={title}
+        onKeyDown={onKeyDown}
         sx={{
           borderRadius: "32px",
           overflow: "hidden",
@@ -49,6 +78,12 @@ export function Gallery({ title, lead, images, copy }: GalleryProps) {
           borderColor: "divider",
           bgcolor: "background.paper",
           backdropFilter: "blur(16px)",
+          outline: "none",
+          "&:focus-visible": {
+            outline: "2px solid",
+            outlineColor: "primary.main",
+            outlineOffset: 3,
+          },
         }}
       >
         <Box sx={{ position: "relative" }}>
@@ -109,6 +144,18 @@ export function Gallery({ title, lead, images, copy }: GalleryProps) {
               {current.alt}
             </Typography>
           </Box>
+          <Box
+            aria-live="polite"
+            sx={{
+              position: "absolute",
+              width: 1,
+              height: 1,
+              overflow: "hidden",
+              clip: "rect(0 0 0 0)",
+            }}
+          >
+            {current.alt}
+          </Box>
         </Box>
         <Box
           role="list"
@@ -147,6 +194,11 @@ export function Gallery({ title, lead, images, copy }: GalleryProps) {
                     opacity: 1,
                     borderColor: "primary.main",
                     transform: "translateY(-2px)",
+                  },
+                  "&:focus-visible": {
+                    outline: "2px solid",
+                    outlineColor: "primary.main",
+                    outlineOffset: 2,
                   },
                 }}
               >
