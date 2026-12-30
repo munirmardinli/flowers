@@ -44,7 +44,7 @@ export function PageHero({
             pb: { xs: 4, md: 6 },
           }}
         >
-          <Box sx={{ maxWidth: 760, color: "hero.text" }}>
+          <Box sx={{ width: "100%", color: "hero.text" }}>
             {eyebrow ? (
               <Typography
                 sx={{
@@ -59,11 +59,11 @@ export function PageHero({
                 {eyebrow}
               </Typography>
             ) : null}
-            <Typography variant="h2" component="h1">
+            <Typography variant="h2" component="h1" sx={{ whiteSpace: { md: "nowrap" } }}>
               {title}
             </Typography>
             {lead ? (
-              <Typography sx={{ mt: 2, fontSize: 18, opacity: 0.9, maxWidth: 640 }}>
+              <Typography sx={{ mt: 2, fontSize: 18, opacity: 0.9, width: "100%" }}>
                 {lead}
               </Typography>
             ) : null}
@@ -90,11 +90,11 @@ export function PageHero({
             {eyebrow}
           </Typography>
         ) : null}
-        <Typography variant="h2" component="h1" sx={{ maxWidth: 820 }}>
+        <Typography variant="h2" component="h1" sx={{ width: "100%", whiteSpace: { md: "nowrap" } }}>
           {title}
         </Typography>
         {lead ? (
-          <Typography sx={{ mt: 2, maxWidth: 720, color: "text.secondary", fontSize: 18 }}>
+          <Typography sx={{ mt: 2, width: "100%", color: "text.secondary", fontSize: 18 }}>
             {lead}
           </Typography>
         ) : null}

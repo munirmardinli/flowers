@@ -10,6 +10,10 @@ import { PageContainer } from "@/components/ui/PageContainer";
 import { JsonLd } from "@/lib/JsonLd";
 import { serviceBreadcrumbs, serviceJsonLd } from "@/lib/schema";
 import { serviceIcons } from "@/lib/service-icons";
+import {
+  getServiceGroup,
+  serviceGroupAnchors,
+} from "@/lib/service-groups";
 import { getViewHref } from "@/lib/view";
 
 interface ServiceDetailViewProps extends Omit<ServiceViewProps, "dict"> {
@@ -26,6 +30,10 @@ export function ServiceDetailView({
   if (!service) return null;
 
   const related = dict.services.filter((item) => item.id !== service.id);
+  const group = getServiceGroup(service.id);
+  const categoryLabel =
+    group === "more" ? dict.home.moreTitle : dict.home.flowersTitle;
+  const servicesHref = `${getViewHref(locale, "services")}#${serviceGroupAnchors[group]}`;
 
   return (
     <>
@@ -36,10 +44,12 @@ export function ServiceDetailView({
         dict={dict}
         items={[
           { label: dict.nav.services, href: getViewHref(locale, "services") },
+          { label: categoryLabel, href: servicesHref },
           { label: service.title },
         ]}
       />
       <PageHero
+        eyebrow={categoryLabel}
         title={service.title}
         lead={service.intro}
         image={service.image}

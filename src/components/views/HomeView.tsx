@@ -15,16 +15,15 @@ import { JsonLd } from "@/lib/JsonLd";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { getViewHref } from "@/lib/view";
 import { faqJsonLd } from "@/lib/schema";
+import { flowerServiceIds, moreServiceIds } from "@/lib/service-groups";
 import { business } from "@/lib/site";
 
 export function HomeView({ locale, dict }: PageViewProps) {
   const flowerServices = dict.services.filter((service) =>
-    ["wedding", "corporate", "hotel", "funeral", "birthday", "everyday"].includes(
-      service.id,
-    ),
+    flowerServiceIds.includes(service.id),
   );
   const moreServices = dict.services.filter((service) =>
-    ["chandelier", "decor"].includes(service.id),
+    moreServiceIds.includes(service.id),
   );
 
   return (
@@ -150,13 +149,15 @@ export function HomeView({ locale, dict }: PageViewProps) {
         locale={locale}
         eyebrow={dict.nav.services}
         title={dict.home.flowersTitle}
+        categoryLabel={dict.home.flowersTitle}
         services={flowerServices}
         moreLabel={dict.home.moreLabel}
-        featured
+        columns={2}
       />
       <ServiceGrid
         locale={locale}
         title={dict.home.moreTitle}
+        categoryLabel={dict.home.moreTitle}
         services={moreServices}
         moreLabel={dict.home.moreLabel}
       />

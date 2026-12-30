@@ -1,12 +1,15 @@
+import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
+import HandymanRoundedIcon from "@mui/icons-material/HandymanRounded";
+import WeekendRoundedIcon from "@mui/icons-material/WeekendRounded";
 import Box from "@mui/material/Box";
-import { PageContainer } from "@/components/ui/PageContainer";
 import Typography from "@mui/material/Typography";
 import type { PageViewProps } from "@/modular/types";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
-import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Gallery } from "@/components/sections/Gallery";
 import { PageHero } from "@/components/sections/PageHero";
-import { Surface } from "@/components/ui/Surface";
+import { PageContainer } from "@/components/ui/PageContainer";
+
+const valueIcons = [HandymanRoundedIcon, WeekendRoundedIcon, FavoriteRoundedIcon];
 
 export function AboutView({ locale, dict }: PageViewProps) {
   return (
@@ -19,31 +22,65 @@ export function AboutView({ locale, dict }: PageViewProps) {
         imageAlt={dict.about.title}
       />
       <PageContainer sx={{ py: { xs: 5, md: 8 } }}>
-        <Surface sx={{ mb: 4 }}>
+        <Box sx={{ width: "100%", mb: { xs: 5, md: 7 } }}>
           {dict.about.body.map((paragraph) => (
-            <Typography key={paragraph} sx={{ mb: 2, fontSize: 18 }} color="text.secondary">
+            <Typography
+              key={paragraph}
+              color="text.secondary"
+              sx={{ mb: 2, fontSize: 18, lineHeight: 1.75, width: "100%" }}
+            >
               {paragraph}
             </Typography>
           ))}
-        </Surface>
-        <Typography variant="h4" component="h2" sx={{ mb: 2 }}>
+        </Box>
+        <Typography variant="h4" component="h2" sx={{ mb: 3, whiteSpace: { md: "nowrap" } }}>
           {dict.about.valuesTitle}
         </Typography>
         <Box
           sx={{
             display: "grid",
-            gap: 2,
+            gap: { xs: 3, md: 4 },
             gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
           }}
         >
-          {dict.about.values.map((value) => (
-            <Surface key={value.title}>
-              <Typography variant="h6" sx={{ mb: 1 }}>
-                {value.title}
-              </Typography>
-              <Typography color="text.secondary">{value.text}</Typography>
-            </Surface>
-          ))}
+          {dict.about.values.map((value, index) => {
+            const Icon = valueIcons[index] ?? FavoriteRoundedIcon;
+            return (
+              <Box
+                key={value.title}
+                sx={{
+                  height: "100%",
+                  p: { xs: 2.5, md: 3 },
+                  borderRadius: "24px",
+                  border: "1px solid",
+                  borderColor: "divider",
+                  bgcolor: "background.paper",
+                }}
+              >
+                <Box
+                  aria-hidden
+                  sx={{
+                    width: 46,
+                    height: 46,
+                    mb: 1.5,
+                    borderRadius: "16px",
+                    display: "grid",
+                    placeItems: "center",
+                    bgcolor: "logo.blush",
+                    color: "logo.ink",
+                  }}
+                >
+                  <Icon />
+                </Box>
+                <Typography variant="h6" sx={{ mb: 1 }}>
+                  {value.title}
+                </Typography>
+                <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>
+                  {value.text}
+                </Typography>
+              </Box>
+            );
+          })}
         </Box>
       </PageContainer>
       <Gallery
@@ -51,7 +88,6 @@ export function AboutView({ locale, dict }: PageViewProps) {
         images={dict.gallery}
         copy={dict.galleryUi}
       />
-      <CtaBanner locale={locale} dict={dict} />
     </>
   );
 }

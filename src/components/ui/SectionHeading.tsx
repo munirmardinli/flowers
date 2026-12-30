@@ -15,7 +15,7 @@ export function SectionHeading({
   align = "left",
 }: SectionHeadingProps) {
   return (
-    <Box sx={{ mb: { xs: 3, md: 4 }, textAlign: align, maxWidth: align === "center" ? 720 : 760, mx: align === "center" ? "auto" : 0 }}>
+    <Box sx={{ mb: { xs: 3, md: 4 }, textAlign: align, width: "100%" }}>
       {eyebrow ? (
         <Typography
           sx={{
@@ -30,11 +30,15 @@ export function SectionHeading({
           {eyebrow}
         </Typography>
       ) : null}
-      <Typography variant="h3" component="h2">
+      <Typography
+        variant="h3"
+        component="h2"
+        sx={{ whiteSpace: { md: "nowrap" } }}
+      >
         {title}
       </Typography>
       {lead ? (
-        <Typography color="text.secondary" sx={{ mt: 1.5, fontSize: 18 }}>
+        <Typography color="text.secondary" sx={{ mt: 1.5, fontSize: 18, width: "100%" }}>
           {lead}
         </Typography>
       ) : null}

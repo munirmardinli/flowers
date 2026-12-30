@@ -6,25 +6,29 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 interface ServiceGridProps {
   locale: Locale;
+  id?: string;
   eyebrow?: string;
   title?: string;
   lead?: string;
+  categoryLabel?: string;
   services: ServiceContent[];
   moreLabel: string;
-  featured?: boolean;
+  columns?: 2 | 3;
 }
 
 export function ServiceGrid({
   locale,
+  id,
   eyebrow,
   title,
   lead,
+  categoryLabel,
   services,
   moreLabel,
-  featured = false,
+  columns = 3,
 }: ServiceGridProps) {
   return (
-    <PageContainer sx={{ py: { xs: 6, md: 9 } }}>
+    <PageContainer id={id} sx={{ py: { xs: 6, md: 9 }, scrollMarginTop: 148 }}>
       {title ? (
         <SectionHeading eyebrow={eyebrow} title={title} lead={lead} />
       ) : null}
@@ -35,33 +39,20 @@ export function ServiceGrid({
           gridTemplateColumns: {
             xs: "1fr",
             sm: "1fr 1fr",
-            md: featured ? "repeat(2, 1fr)" : "repeat(3, 1fr)",
+            md: `repeat(${columns}, 1fr)`,
           },
         }}
       >
-        {services.map((service) => {
-          const isFeatured = featured && service.id === services[0]?.id;
-          return (
-            <Box
-              key={service.id}
-              sx={{
-                minWidth: 0,
-                gridColumn: {
-                  xs: "auto",
-                  sm: isFeatured ? "1 / -1" : "auto",
-                  md: featured && isFeatured ? "1 / -1" : "auto",
-                },
-              }}
-            >
-              <ServiceCard
-                locale={locale}
-                service={service}
-                moreLabel={moreLabel}
-                featured={isFeatured}
-              />
-            </Box>
-          );
-        })}
+        {services.map((service) => (
+          <Box key={service.id} sx={{ minWidth: 0 }}>
+            <ServiceCard
+              locale={locale}
+              service={service}
+              moreLabel={moreLabel}
+              categoryLabel={categoryLabel}
+            />
+          </Box>
+        ))}
       </Box>
     </PageContainer>
   );

@@ -11,14 +11,14 @@ interface ServiceCardProps {
   locale: Locale;
   service: ServiceContent;
   moreLabel: string;
-  featured?: boolean;
+  categoryLabel?: string;
 }
 
 export function ServiceCard({
   locale,
   service,
   moreLabel,
-  featured = false,
+  categoryLabel,
 }: ServiceCardProps) {
   const Icon = serviceIcons[service.id];
 
@@ -37,7 +37,7 @@ export function ServiceCard({
       <Box
         sx={{
           display: "flex",
-          flexDirection: featured ? { xs: "column", md: "row" } : "column",
+          flexDirection: "column",
           height: "100%",
           borderRadius: "28px",
           overflow: "hidden",
@@ -69,19 +69,15 @@ export function ServiceCard({
           sx={{
             position: "relative",
             overflow: "hidden",
-            flex: featured ? { md: "1.15 1 0" } : "none",
+            flex: "none",
             "& img": { transition: "transform 500ms ease" },
           }}
         >
           <MediaImage
             src={service.image}
             alt={service.imageAlt}
-            height={featured ? { xs: 240, md: 340 } : { xs: 210, md: 230 }}
-            sizes={
-              featured
-                ? "(max-width: 900px) 100vw, 58vw"
-                : "(max-width: 900px) 100vw, 33vw"
-            }
+            height={{ xs: 210, md: 230 }}
+            sizes="(max-width: 900px) 100vw, 50vw"
           />
           <Box
             aria-hidden
@@ -106,16 +102,29 @@ export function ServiceCard({
         </Box>
         <Box
           sx={{
-            p: { xs: 2.5, md: featured ? 3.5 : 2.5 },
+            p: { xs: 2.5, md: 2.5 },
             display: "flex",
             flexDirection: "column",
             gap: 1.25,
-            flex: featured ? { md: "0.85 1 0" } : 1,
+            flex: 1,
             justifyContent: "center",
           }}
         >
+          {categoryLabel ? (
+            <Typography
+              sx={{
+                color: "primary.main",
+                fontWeight: 700,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                fontSize: 12,
+              }}
+            >
+              {categoryLabel}
+            </Typography>
+          ) : null}
           <Typography
-            variant={featured ? "h4" : "h5"}
+            variant="h5"
             component="h3"
             sx={{ color: "text.primary" }}
           >
