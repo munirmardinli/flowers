@@ -78,6 +78,7 @@ export const de: DictionaryBase = {
     },
     title: "Unsere Leistungen",
     lead: "Von der kleinen Aufmerksamkeit bis zur kompletten Eventgestaltung: Wir beraten persönlich und setzen Ihre Ideen floral und dekorativ um.",
+    relatedTitle: "Weitere Leistungen",
   },
   about: {
     seo: {

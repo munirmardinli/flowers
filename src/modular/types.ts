@@ -183,6 +183,7 @@ export interface Dictionary {
     seo: SeoFields;
     title: string;
     lead: string;
+    relatedTitle: string;
   };
   about: {
     seo: SeoFields;

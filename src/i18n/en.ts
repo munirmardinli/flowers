@@ -74,6 +74,7 @@ export const en: DictionaryBase = {
     },
     title: "Our services",
     lead: "From a small gesture to full event styling: we advise in person and bring your ideas to life with flowers and décor.",
+    relatedTitle: "More services",
   },
   about: {
     seo: {

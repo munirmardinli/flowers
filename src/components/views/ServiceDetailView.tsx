@@ -1,13 +1,15 @@
 import Box from "@mui/material/Box";
-import { PageContainer } from "@/components/ui/PageContainer";
 import Typography from "@mui/material/Typography";
 import type { Dictionary, Locale, ServiceViewProps } from "@/modular/types";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { PageHero } from "@/components/sections/PageHero";
-import { Surface } from "@/components/ui/Surface";
+import { CheckList } from "@/components/ui/CheckList";
+import { NavLink } from "@/components/ui/NavLink";
+import { PageContainer } from "@/components/ui/PageContainer";
 import { JsonLd } from "@/lib/JsonLd";
 import { serviceBreadcrumbs, serviceJsonLd } from "@/lib/schema";
+import { serviceIcons } from "@/lib/service-icons";
 import { getViewHref } from "@/lib/view";
 
 interface ServiceDetailViewProps extends Omit<ServiceViewProps, "dict"> {
@@ -22,6 +24,8 @@ export function ServiceDetailView({
 }: ServiceDetailViewProps) {
   const service = dict.services.find((item) => item.id === serviceId);
   if (!service) return null;
+
+  const related = dict.services.filter((item) => item.id !== service.id);
 
   return (
     <>
@@ -42,45 +46,115 @@ export function ServiceDetailView({
         imageAlt={service.imageAlt}
       />
       <PageContainer sx={{ py: { xs: 5, md: 8 } }}>
-        {service.sections.map((section) => (
-          <Surface key={section.heading} sx={{ mb: 2.5 }}>
-            <Typography variant="h4" component="h2" sx={{ mb: 1.5 }}>
-              {section.heading}
-            </Typography>
-            {section.paragraphs.map((paragraph) => (
-              <Typography key={paragraph} color="text.secondary" sx={{ mb: 1.5, fontSize: 18 }}>
-                {paragraph}
-              </Typography>
-            ))}
-            {section.bullets ? (
+        <Box
+          sx={{
+            display: "grid",
+            gap: { xs: 4, md: 6 },
+            gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.45fr) minmax(240px, 0.7fr)" },
+            alignItems: "start",
+          }}
+        >
+          <Box>
+            {service.sections.map((section, index) => (
               <Box
-                component="ul"
+                key={section.heading}
                 sx={{
-                  m: 0,
-                  pl: 0,
-                  listStyle: "none",
-                  display: "grid",
-                  gap: 1,
+                  pb: index === service.sections.length - 1 ? 0 : { xs: 4, md: 5 },
+                  mb: index === service.sections.length - 1 ? 0 : { xs: 4, md: 5 },
+                  borderBottom:
+                    index === service.sections.length - 1 ? "none" : "1px solid",
+                  borderColor: "divider",
                 }}
               >
-                {section.bullets.map((bullet) => (
+                <Typography variant="h4" component="h2" sx={{ mb: 2 }}>
+                  {section.heading}
+                </Typography>
+                {section.paragraphs.map((paragraph) => (
+                  <Typography
+                    key={paragraph}
+                    color="text.secondary"
+                    sx={{ mb: 2, fontSize: 18, lineHeight: 1.75, maxWidth: 680 }}
+                  >
+                    {paragraph}
+                  </Typography>
+                ))}
+                {section.bullets ? <CheckList items={section.bullets} /> : null}
+              </Box>
+            ))}
+          </Box>
+
+          <Box
+            component="aside"
+            aria-label={dict.servicesPage.relatedTitle}
+            sx={{
+              position: { md: "sticky" },
+              top: { md: 148 },
+              pt: { md: 0.5 },
+            }}
+          >
+            <Typography
+              sx={{
+                mb: 2,
+                color: "primary.main",
+                fontWeight: 700,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                fontSize: 12,
+              }}
+            >
+              {dict.servicesPage.relatedTitle}
+            </Typography>
+            <Box component="ul" sx={{ m: 0, p: 0, listStyle: "none" }}>
+              {related.map((item) => {
+                const Icon = serviceIcons[item.id];
+                return (
                   <Box
-                    key={bullet}
+                    key={item.id}
                     component="li"
                     sx={{
-                      px: 1.5,
-                      py: 1,
-                      borderRadius: "12px",
-                      bgcolor: "action.hover",
+                      borderBottom: "1px solid",
+                      borderColor: "divider",
                     }}
                   >
-                    {bullet}
+                    <NavLink
+                      href={getViewHref(locale, item.id)}
+                      underline="none"
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 1.25,
+                        py: 1.35,
+                        color: "text.primary",
+                        borderRadius: "8px",
+                        "&:hover": {
+                          color: "primary.main",
+                          bgcolor: "action.hover",
+                        },
+                      }}
+                    >
+                      <Box
+                        aria-hidden
+                        sx={{
+                          width: 34,
+                          height: 34,
+                          borderRadius: "10px",
+                          display: "grid",
+                          placeItems: "center",
+                          color: "primary.main",
+                          bgcolor: "action.hover",
+                          flexShrink: 0,
+                        }}
+                      >
+                        <Icon sx={{ fontSize: 18 }} />
+                      </Box>
+                      <Typography sx={{ fontWeight: 600 }}>{item.title}</Typography>
+                    </NavLink>
                   </Box>
-                ))}
-              </Box>
-            ) : null}
-          </Surface>
-        ))}
+                );
+              })}
+            </Box>
+          </Box>
+        </Box>
       </PageContainer>
       <CtaBanner locale={locale} dict={dict} />
     </>
