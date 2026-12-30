@@ -64,6 +64,11 @@ export function getViewHref(locale: Locale, view: ViewKey): string {
   return `/?local=${locale}&q=${view}`;
 }
 
+export function getCanonicalPath(locale: Locale, view: ViewKey): string {
+  if (view === "home") return locale === "de" ? "/" : `/?local=${locale}`;
+  return getViewHref(locale, view);
+}
+
 export function readLocaleParam(
   params: SearchParamsInput | Record<string, string | string[] | undefined>,
 ): Locale | null {

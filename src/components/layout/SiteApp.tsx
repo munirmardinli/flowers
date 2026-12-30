@@ -2,6 +2,7 @@
 
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useSyncExternalStore } from "react";
 import type { Dictionary, Locale } from "@/modular/types";
@@ -9,15 +10,7 @@ import { NewsBar } from "@/components/layout/NewsBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteProvider } from "@/components/providers/SiteProvider";
-import { AboutView } from "@/components/views/AboutView";
-import { CareersView } from "@/components/views/CareersView";
-import { ContactView } from "@/components/views/ContactView";
-import { FaqView } from "@/components/views/FaqView";
 import { HomeView } from "@/components/views/HomeView";
-import { LegalView } from "@/components/views/LegalView";
-import { NewsView } from "@/components/views/NewsView";
-import { ServiceDetailView } from "@/components/views/ServiceDetailView";
-import { ServicesView } from "@/components/views/ServicesView";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { SkipLinks } from "@/components/ui/SkipLinks";
@@ -34,6 +27,31 @@ import {
   firstParam,
   type ViewKey,
 } from "@/lib/view";
+
+const ServicesView = dynamic(() =>
+  import("@/components/views/ServicesView").then((mod) => mod.ServicesView),
+);
+const AboutView = dynamic(() =>
+  import("@/components/views/AboutView").then((mod) => mod.AboutView),
+);
+const ContactView = dynamic(() =>
+  import("@/components/views/ContactView").then((mod) => mod.ContactView),
+);
+const CareersView = dynamic(() =>
+  import("@/components/views/CareersView").then((mod) => mod.CareersView),
+);
+const FaqView = dynamic(() =>
+  import("@/components/views/FaqView").then((mod) => mod.FaqView),
+);
+const NewsView = dynamic(() =>
+  import("@/components/views/NewsView").then((mod) => mod.NewsView),
+);
+const LegalView = dynamic(() =>
+  import("@/components/views/LegalView").then((mod) => mod.LegalView),
+);
+const ServiceDetailView = dynamic(() =>
+  import("@/components/views/ServiceDetailView").then((mod) => mod.ServiceDetailView),
+);
 
 interface SiteAppProps {
   dictionaries: Record<Locale, Dictionary>;

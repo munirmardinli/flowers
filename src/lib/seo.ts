@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { Locale, MetadataInput, PageKey, ServiceId } from "@/modular/types";
 import { getDictionary, getService } from "@/i18n";
 import { SITE_AUTHOR, SITE_AUTHOR_URL, SITE_URL, business } from "@/lib/site";
-import { getViewHref } from "@/lib/view";
+import { getCanonicalPath, getViewHref } from "@/lib/view";
 
 function absolute(path: string): string {
   return `${SITE_URL}${path === "/" ? "/" : path}`;
@@ -16,9 +16,10 @@ export function buildMetadata({
   const dict = getDictionary(locale);
   const service = serviceId ? getService(locale, serviceId) : undefined;
   const seo = service?.seo ?? getPageSeo(locale, page);
-  const path = getViewHref(locale, serviceId ?? page);
-  const dePath = getViewHref("de", serviceId ?? page);
-  const enPath = getViewHref("en", serviceId ?? page);
+  const view = serviceId ?? page;
+  const path = getCanonicalPath(locale, view);
+  const dePath = getCanonicalPath("de", view);
+  const enPath = getCanonicalPath("en", view);
 
   return {
     metadataBase: new URL(SITE_URL),
