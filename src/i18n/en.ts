@@ -57,6 +57,9 @@ export const en: DictionaryBase = {
     quotesPrev: "Previous review",
     quotesNext: "Next review",
     quotesLabel: "Customer reviews",
+    quotesProgress: "Time until the next review",
+    quotesNextIn: "Next review in {seconds} s",
+    quotesPaused: "Rotation paused",
     introBody: [
       "Blumen Knorr offers a wide range of services, shaped around your wishes. Our team advises you in person — whether you need a bouquet for a special moment or antique pieces for your home.",
       "For corporate clients we plan floral design and distinctive accents so events feel memorable. Every detail matters.",

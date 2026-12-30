@@ -209,6 +209,9 @@ export interface Dictionary {
     quotesPrev: string;
     quotesNext: string;
     quotesLabel: string;
+    quotesProgress: string;
+    quotesNextIn: string;
+    quotesPaused: string;
     flowersTitle: string;
     moreTitle: string;
     galleryTitle: string;

@@ -6,11 +6,13 @@ import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { PageViewProps } from "@/modular/types";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getVisibleQuotes } from "@/lib/reviews";
+
+const CYCLE_MS = 6000;
 
 function initials(name: string) {
   return name
@@ -22,27 +24,99 @@ function initials(name: string) {
     .join("");
 }
 
+function quoted(text: string) {
+  const clean = text.replace(/^[„“"']+|[“”"']+$/g, "").trim();
+  return `"${clean}"`;
+}
+
+function subscribeMotion(onStoreChange: () => void) {
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  media.addEventListener("change", onStoreChange);
+  return () => media.removeEventListener("change", onStoreChange);
+}
+
+function getMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getServerMotionSnapshot() {
+  return false;
+}
+
 export function CustomerQuotes({ locale, dict }: PageViewProps) {
   const quotes = getVisibleQuotes(locale);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const reduceMotion = useSyncExternalStore(subscribeMotion, getMotionSnapshot, getServerMotionSnapshot);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const elapsedRef = useRef(0);
+  const startedRef = useRef<number | null>(null);
+
+  function syncPaused() {
+    const node = rootRef.current;
+    if (!node) return;
+    setPaused(node.matches(":hover") || node.contains(document.activeElement));
+  }
 
   useEffect(() => {
-    if (quotes.length < 2 || paused) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % quotes.length);
-    }, 6000);
-    return () => window.clearInterval(timer);
-  }, [paused, quotes.length]);
+    const sync = () => {
+      const node = rootRef.current;
+      if (!node) return;
+      setPaused(node.matches(":hover") || node.contains(document.activeElement));
+    };
+    window.addEventListener("pointerup", sync);
+    window.addEventListener("keyup", sync);
+    return () => {
+      window.removeEventListener("pointerup", sync);
+      window.removeEventListener("keyup", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (quotes.length < 2 || paused || reduceMotion) return;
+
+    let frame = 0;
+    const tick = (now: number) => {
+      if (startedRef.current == null) startedRef.current = now;
+      const elapsed = elapsedRef.current + (now - startedRef.current);
+      const next = Math.min(1, elapsed / CYCLE_MS);
+      setProgress(next);
+      if (next >= 1) {
+        elapsedRef.current = 0;
+        startedRef.current = null;
+        setProgress(0);
+        setIndex((current) => (current + 1) % quotes.length);
+        return;
+      }
+      frame = window.requestAnimationFrame(tick);
+    };
+
+    frame = window.requestAnimationFrame(tick);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      if (startedRef.current != null) {
+        elapsedRef.current += performance.now() - startedRef.current;
+        startedRef.current = null;
+      }
+    };
+  }, [paused, quotes.length, index, reduceMotion]);
 
   if (quotes.length === 0) return null;
 
   const current = quotes[index] ?? quotes[0];
+  const remaining = Math.max(1, Math.ceil(((1 - progress) * CYCLE_MS) / 1000));
+  const timelineLabel = reduceMotion
+    ? `${index + 1} / ${quotes.length}`
+    : paused
+      ? dict.home.quotesPaused
+      : dict.home.quotesNextIn.replace("{seconds}", String(remaining));
 
   function show(next: number) {
     const last = quotes.length;
+    elapsedRef.current = 0;
+    startedRef.current = null;
+    setProgress(0);
     setIndex(((next % last) + last) % last);
   }
 
@@ -50,14 +124,15 @@ export function CustomerQuotes({ locale, dict }: PageViewProps) {
     <PageContainer sx={{ py: { xs: 2, md: 4 }, pb: { xs: 6, md: 9 } }}>
       <SectionHeading title={dict.home.quotesTitle} lead={dict.home.quotesLead} />
       <Box
+        ref={rootRef}
         role="region"
         aria-roledescription="carousel"
         aria-label={dict.home.quotesLabel}
         tabIndex={0}
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocus={() => setPaused(true)}
-        onBlur={() => setPaused(false)}
+        onMouseEnter={syncPaused}
+        onMouseLeave={syncPaused}
+        onFocus={syncPaused}
+        onBlur={() => window.requestAnimationFrame(syncPaused)}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") {
             event.preventDefault();
@@ -107,7 +182,7 @@ export function CustomerQuotes({ locale, dict }: PageViewProps) {
           </Box>
           <Box>
             <Typography component="blockquote" sx={{ m: 0, fontSize: { xs: 20, md: 26 }, lineHeight: 1.45 }}>
-              “{current.quote}”
+              {quoted(current.quote)}
             </Typography>
             <Stack direction="row" spacing={1} sx={{ mt: 2, alignItems: "center", flexWrap: "wrap" }}>
               <Typography
@@ -129,20 +204,51 @@ export function CustomerQuotes({ locale, dict }: PageViewProps) {
             </Stack>
           </Box>
         </Box>
-        <Stack direction="row" sx={{ mt: 2.5, alignItems: "center", justifyContent: "space-between" }}>
-          <Stack direction="row" spacing={0.75} aria-hidden>
-            {quotes.map((item, itemIndex) => (
-              <Box
-                key={item.author}
-                sx={{
-                  width: itemIndex === index ? 18 : 8,
-                  height: 8,
-                  borderRadius: "999px",
-                  bgcolor: itemIndex === index ? "primary.main" : "divider",
-                }}
-              />
-            ))}
-          </Stack>
+
+        {quotes.length > 1 ? (
+          <Box sx={{ mt: 2.5 }}>
+            <Stack
+              direction="row"
+              spacing={0.75}
+              role="progressbar"
+              aria-label={dict.home.quotesProgress}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(progress * 100)}
+              aria-valuetext={timelineLabel}
+            >
+              {quotes.map((item, itemIndex) => {
+                const fill = itemIndex < index ? 1 : itemIndex === index ? (reduceMotion ? 1 : progress) : 0;
+                return (
+                  <Box
+                    key={item.author}
+                    sx={{
+                      flex: 1,
+                      height: 6,
+                      borderRadius: "999px",
+                      bgcolor: "divider",
+                      overflow: "hidden",
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        width: `${fill * 100}%`,
+                        height: "100%",
+                        borderRadius: "999px",
+                        bgcolor: "primary.main",
+                      }}
+                    />
+                  </Box>
+                );
+              })}
+            </Stack>
+            <Typography color="text.secondary" sx={{ mt: 1, fontSize: 13 }}>
+              {timelineLabel}
+            </Typography>
+          </Box>
+        ) : null}
+
+        <Stack direction="row" sx={{ mt: 2, alignItems: "center", justifyContent: "flex-end" }}>
           <Stack direction="row" spacing={1}>
             <IconButton
               aria-label={dict.home.quotesPrev}

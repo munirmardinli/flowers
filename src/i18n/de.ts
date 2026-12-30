@@ -57,6 +57,9 @@ export const de: DictionaryBase = {
     quotesPrev: "Vorherige Stimme",
     quotesNext: "Nächste Stimme",
     quotesLabel: "Kundenstimmen",
+    quotesProgress: "Zeit bis zur nächsten Stimme",
+    quotesNextIn: "Nächste Stimme in {seconds} s",
+    quotesPaused: "Wechsel angehalten",
     introBody: [
       "Blumen Knorr bietet eine breite Palette an Leistungen, zugeschnitten auf Ihre Wünsche. Unser Team berät Sie umfassend – ob Blumenstrauß für einen besonderen Moment oder antike Einrichtungselemente für Ihr Zuhause.",
       "Für Firmenkunden planen wir florales Design und besondere Akzente, damit Events eine unvergessliche Atmosphäre erhalten. Jedes Detail zählt.",
