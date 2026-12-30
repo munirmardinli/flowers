@@ -43,7 +43,7 @@ export const de: DictionaryBase = {
         "Hochzeitsfloristik",
         "Trauerfloristik Gütersloh",
       ],
-      ogImage: "/images/og.jpg",
+      ogImage: "/images/og.webp",
     },
     heroEyebrow: "Feuerbornstraße 22 · Gütersloh",
     heroTitle: "Wenn Floristik auf Ambiente trifft",
@@ -84,7 +84,7 @@ export const de: DictionaryBase = {
         "Eventfloristik",
         "Kristallleuchter Gütersloh",
       ],
-      ogImage: "/images/wedding.jpg",
+      ogImage: "/images/wedding.webp",
     },
     title: "Unsere Leistungen",
     lead: "Von der kleinen Aufmerksamkeit bis zur kompletten Eventgestaltung: Wir beraten persönlich und setzen Ihre Ideen floral und dekorativ um.",
@@ -98,7 +98,7 @@ export const de: DictionaryBase = {
       description:
         "Blumen Knorr verbindet Floristik mit Salvage-Architektur und ausgewählter Dekoration. Lernen Sie Laden, Team und Philosophie in Gütersloh kennen.",
       keywords: ["Blumenladen Gütersloh", "Salvage Dekoration", "Blumen Knorr Team"],
-      ogImage: "/images/shop.jpg",
+      ogImage: "/images/shop.webp",
     },
     title: "Über uns",
     lead: "Bei Blumen Knorr bringen wir florale Schönheit und architektonische Salvage-Elemente zusammen.",
@@ -128,7 +128,7 @@ export const de: DictionaryBase = {
       description:
         "Blumen Knorr, Feuerbornstraße 22, 33330 Gütersloh. Telefon 05241 5057815. Öffnungszeiten, Anfahrt und Kontaktformular.",
       keywords: ["Blumen Knorr Kontakt", "Öffnungszeiten Florist Gütersloh"],
-      ogImage: "/images/shop.jpg",
+      ogImage: "/images/shop.webp",
     },
     title: "Kontakt",
     lead: "Rufen Sie uns an, schreiben Sie uns oder kommen Sie vorbei. Bitte beachten Sie aktuelle Hinweise unter Aktuelles.",
@@ -146,7 +146,7 @@ export const de: DictionaryBase = {
       description:
         "Blumen Knorr sucht kreative Verstärkung (m/w/d) in Vollzeit, Teilzeit oder als Minijob. Jetzt als Florist/in in Gütersloh bewerben.",
       keywords: ["Florist Job Gütersloh", "Stellenangebot Floristik"],
-      ogImage: "/images/shop.jpg",
+      ogImage: "/images/shop.webp",
     },
     title: "Stellenangebot",
     lead: "Wir suchen kreative und eigenverantwortliche Verstärkung (m/w/d) in Voll- oder Teilzeit oder als Minijob.",
@@ -178,7 +178,7 @@ export const de: DictionaryBase = {
       description:
         "Antworten zu Öffnungszeiten, Bestellung, Lieferung, Hochzeiten, Trauerfloristik und Kristallleuchtern bei Blumen Knorr in Gütersloh.",
       keywords: ["FAQ Florist Gütersloh", "Blumen bestellen Gütersloh"],
-      ogImage: "/images/everyday.jpg",
+      ogImage: "/images/everyday.webp",
     },
     title: "Häufige Fragen",
     lead: "Hier finden Sie schnelle Antworten. Für individuelle Wünsche erreichen Sie uns telefonisch oder per E-Mail.",
@@ -188,7 +188,7 @@ export const de: DictionaryBase = {
       title: "Impressum | Blumen Knorr",
       description: "Impressum und rechtliche Hinweise von Blumen Knorr in Gütersloh.",
       keywords: ["Impressum Blumen Knorr"],
-      ogImage: "/images/logo.jpg",
+      ogImage: "/images/logo.webp",
     },
     title: "Impressum",
     sections: [
@@ -237,7 +237,7 @@ export const de: DictionaryBase = {
       description:
         "Datenschutzerklärung von Blumen Knorr: Informationen zur Verarbeitung personenbezogener Daten nach DSGVO.",
       keywords: ["Datenschutz Blumen Knorr"],
-      ogImage: "/images/logo.jpg",
+      ogImage: "/images/logo.webp",
     },
     title: "Datenschutzerklärung",
     sections: [
@@ -285,7 +285,7 @@ export const de: DictionaryBase = {
       description:
         "Aktuelle Öffnungszeiten, Feiertage und Hinweise von Blumen Knorr in Gütersloh.",
       keywords: ["Öffnungszeiten Blumen Knorr", "Aktuelles Florist Gütersloh"],
-      ogImage: "/images/seasonal.jpg",
+      ogImage: "/images/seasonal.webp",
     },
     title: "Aktuelles",
     lead: "Hinweise zu Öffnungszeiten, Feiertagen und Neuigkeiten aus dem Laden.",
@@ -408,13 +408,13 @@ export const de: DictionaryBase = {
     },
   ],
   gallery: [
-    { src: "/images/gallery-1.jpg", alt: "Blick in den Laden von Blumen Knorr" },
-    { src: "/images/gallery-3.jpg", alt: "Floristik und Kristallleuchter im Geschäft" },
-    { src: "/images/gallery-5.jpg", alt: "Verkaufsraum mit Leuchtern und Blumen" },
-    { src: "/images/gallery-2.jpg", alt: "Dekoration und Wohnaccessoires" },
-    { src: "/images/gallery-4.jpg", alt: "Regale mit Vasen und Gefäßen" },
-    { src: "/images/chandelier.jpg", alt: "Kristallleuchter im Laden" },
-    { src: "/images/decor-swan.jpg", alt: "Dekorative Glasfigur im Schaufensterbereich" },
-    { src: "/images/gallery-8.jpg", alt: "Ausgefallenes Dekorationsstück" },
+    { src: "/images/gallery-1.webp", alt: "Blick in den Laden von Blumen Knorr" },
+    { src: "/images/gallery-3.webp", alt: "Floristik und Kristallleuchter im Geschäft" },
+    { src: "/images/gallery-5.webp", alt: "Verkaufsraum mit Leuchtern und Blumen" },
+    { src: "/images/gallery-2.webp", alt: "Dekoration und Wohnaccessoires" },
+    { src: "/images/gallery-4.webp", alt: "Regale mit Vasen und Gefäßen" },
+    { src: "/images/chandelier.webp", alt: "Kristallleuchter im Laden" },
+    { src: "/images/decor-swan.webp", alt: "Dekorative Glasfigur im Schaufensterbereich" },
+    { src: "/images/gallery-8.webp", alt: "Ausgefallenes Dekorationsstück" },
   ],
 };

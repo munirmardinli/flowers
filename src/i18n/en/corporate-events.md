@@ -4,14 +4,14 @@ slug: corporate-events
 title: "Corporate events"
 teaser: "Floral concepts for anniversaries, receptions and openings — including setup."
 intro: "Flowers give corporate events colour, scent and presence. We plan arrangements that suit the occasion, the room and your budget."
-image: /images/corporate.jpg
+image: /images/corporate.webp
 imageAlt: "Festive floral centrepiece on a dressed event table"
 seoTitle: "Event floristry | Blumen Knorr Gütersloh"
 seoDescription: "Floral design for company celebrations, receptions and anniversaries, including advice, delivery and setup."
 seoKeywords:
   - "event flowers Gütersloh"
   - "corporate event décor"
-ogImage: /images/corporate.jpg
+ogImage: /images/corporate.webp
 order: 2
 ---
 

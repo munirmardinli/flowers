@@ -5,7 +5,7 @@ author: "Jörg Knorr"
 published: "2026-04-28"
 validUntil: "2026-05-10"
 teaser: "Extra bouquets and pre-orders for Mother's Day."
-image: /images/tulips.jpg
+image: /images/tulips.webp
 imageAlt: "Fresh tulips for Mother's Day"
 ---
 

@@ -5,7 +5,7 @@ author: "Jörg Knorr"
 published: "2026-04-28"
 validUntil: "2026-05-10"
 teaser: "Zusätzliche Sträuße und Vorbestellungen zum Muttertag."
-image: /images/tulips.jpg
+image: /images/tulips.webp
 imageAlt: "Frische Tulpen für den Muttertag"
 ---
 

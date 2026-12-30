@@ -5,7 +5,7 @@ author: "Jörg Knorr"
 published: "2026-06-12"
 validUntil: "2026-08-31"
 teaser: "Seasonal summer bouquets and lasting arrangements in the shop."
-image: /images/flower-wall.jpg
+image: /images/flower-wall.webp
 imageAlt: "Summer flower wall in the shop"
 ---
 

@@ -4,14 +4,14 @@ slug: funeral-flowers
 title: "Funeral flowers"
 teaser: "Wreaths, coffin sprays and arrangements — designed with care and delivered reliably."
 intro: "Funeral flowers express sympathy when words are hard to find. We advise calmly and arrange delivery of the chosen pieces."
-image: /images/funeral-wreath.jpg
+image: /images/funeral-wreath.webp
 imageAlt: "Funeral wreath with red and white roses"
 seoTitle: "Funeral flowers Gütersloh | wreaths & tributes"
 seoDescription: "Thoughtful funeral floristry in Gütersloh: wreaths, coffin sprays, arrangements and delivery to the service."
 seoKeywords:
   - "funeral flowers Gütersloh"
   - "funeral wreath"
-ogImage: /images/funeral-wreath.jpg
+ogImage: /images/funeral-wreath.webp
 order: 4
 ---
 

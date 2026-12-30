@@ -4,7 +4,7 @@ slug: trauerfloristik
 title: "Trauerfloristik"
 teaser: "Kränze, Sargschmuck und Gestecke – einfühlsam gestaltet und zuverlässig zugestellt."
 intro: "Trauerblumen drücken Anteilnahme aus, wenn Worte fehlen. Wir beraten ruhig und sorgfältig und übernehmen die Zustellung der ausgewählten Arrangements."
-image: /images/funeral-wreath.jpg
+image: /images/funeral-wreath.webp
 imageAlt: "Trauerkranz mit roten und weißen Rosen"
 seoTitle: "Trauerfloristik Gütersloh | Kränze & Gestecke"
 seoDescription: "Einfühlsame Trauerfloristik in Gütersloh: Kränze, Sargschmuck, Gestecke und Lieferung zur Trauerfeier."
@@ -12,7 +12,7 @@ seoKeywords:
   - "Trauerfloristik Gütersloh"
   - "Trauerkranz"
   - "Beerdigung Blumen"
-ogImage: /images/funeral-wreath.jpg
+ogImage: /images/funeral-wreath.webp
 order: 4
 ---
 

@@ -4,14 +4,14 @@ slug: kristallleuchter
 title: "Kristallleuchter"
 teaser: "Einzigartige Leuchter mit Beratung, Lieferung und Anschluss auf Wunsch."
 intro: "Kristallleuchter sind Lichtquellen und Kunstwerke zugleich. Wir beraten zur Auswahl, liefern und schließen auf Wunsch an. Ersatzteile prüfen wir gern auf Verfügbarkeit."
-image: /images/chandelier.jpg
+image: /images/chandelier.webp
 imageAlt: "Goldener Kristallleuchter im Laden von Blumen Knorr"
 seoTitle: "Kristallleuchter Gütersloh | Blumen Knorr"
 seoDescription: "Ausgewählte Kristallleuchter in Gütersloh: Beratung, Verkauf, Lieferung und Anschluss bei Blumen Knorr."
 seoKeywords:
   - "Kristallleuchter Gütersloh"
   - "Kronleuchter kaufen"
-ogImage: /images/chandelier.jpg
+ogImage: /images/chandelier.webp
 order: 7
 ---
 

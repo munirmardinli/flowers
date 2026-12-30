@@ -4,14 +4,14 @@ slug: ihre-hochzeit
 title: "Hochzeiten"
 teaser: "Brautstrauß, Tischschmuck und Autodekoration – abgestimmt auf Ihren großen Tag."
 intro: "Bei einer Hochzeit schafft Blumenschmuck eine festliche und persönliche Atmosphäre. Wir gestalten Brautstrauß, Tischgedecke und den Schmuck für das Auto des Brautpaars nach Ihren Wünschen."
-image: /images/hero-courtyard-lg.jpg
+image: /images/hero-courtyard-lg.webp
 imageAlt: "Weißer Brautstrauß mit Rosen und Schleierkraut"
 seoTitle: "Hochzeitsfloristik Gütersloh | Blumen Knorr"
 seoDescription: "Brautstrauß, Tischdekoration und Autoschmuck für Ihre Hochzeit in Gütersloh und Umgebung. Persönliche Beratung bei Blumen Knorr."
 seoKeywords:
   - "Hochzeitsfloristik Gütersloh"
   - "Brautstrauß Gütersloh"
-ogImage: /images/hero-courtyard-lg.jpg
+ogImage: /images/hero-courtyard-lg.webp
 order: 1
 ---
 

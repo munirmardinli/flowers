@@ -17,7 +17,7 @@ export function AboutView({ locale, dict }: PageViewProps) {
       <PageHero
         title={dict.about.title}
         lead={dict.about.lead}
-        image="/images/shop.jpg"
+        image="/images/shop.webp"
         imageAlt={dict.about.title}
       />
       <Breadcrumbs locale={locale} dict={dict} items={[{ label: dict.nav.about }]} />

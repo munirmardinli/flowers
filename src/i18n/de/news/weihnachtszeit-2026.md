@@ -5,7 +5,7 @@ author: "Jörg Knorr"
 published: "2026-12-10"
 validUntil: "2027-01-13"
 teaser: "Angepasste Öffnungszeiten zur Weihnachtszeit und über den Jahreswechsel."
-image: /images/seasonal.jpg
+image: /images/seasonal.webp
 imageAlt: "Saisonale Floristik im Laden von Blumen Knorr"
 ---
 

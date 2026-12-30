@@ -5,7 +5,7 @@ author: "Jörg Knorr"
 published: "2026-06-12"
 validUntil: "2026-08-31"
 teaser: "Saisonale Sommersträuße und haltbare Arrangements im Laden."
-image: /images/flower-wall.jpg
+image: /images/flower-wall.webp
 imageAlt: "Sommerliche Blumenwand im Geschäft"
 ---
 

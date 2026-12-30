@@ -43,7 +43,7 @@ export const en: DictionaryBase = {
         "wedding flowers",
         "funeral flowers Gütersloh",
       ],
-      ogImage: "/images/og.jpg",
+      ogImage: "/images/og.webp",
     },
     heroEyebrow: "Feuerbornstraße 22 · Gütersloh",
     heroTitle: "Where floristry meets atmosphere",
@@ -80,7 +80,7 @@ export const en: DictionaryBase = {
       description:
         "Weddings, corporate events, hotel floristry, funeral flowers, birthdays, seasonal bouquets, crystal chandeliers and selected décor in Gütersloh.",
       keywords: ["floristry Gütersloh", "event flowers", "crystal chandeliers"],
-      ogImage: "/images/wedding.jpg",
+      ogImage: "/images/wedding.webp",
     },
     title: "Our services",
     lead: "From a small gesture to full event styling: we advise in person and bring your ideas to life with flowers and décor.",
@@ -94,7 +94,7 @@ export const en: DictionaryBase = {
       description:
         "Blumen Knorr combines floristry with salvage architecture and selected décor. Meet the shop, the team and the philosophy in Gütersloh.",
       keywords: ["flower shop Gütersloh", "salvage décor", "Blumen Knorr"],
-      ogImage: "/images/shop.jpg",
+      ogImage: "/images/shop.webp",
     },
     title: "About us",
     lead: "At Blumen Knorr we bring floral beauty and architectural salvage together.",
@@ -124,7 +124,7 @@ export const en: DictionaryBase = {
       description:
         "Blumen Knorr, Feuerbornstraße 22, 33330 Gütersloh. Phone +49 5241 5057815. Opening hours, directions and contact form.",
       keywords: ["Blumen Knorr contact", "florist opening hours Gütersloh"],
-      ogImage: "/images/shop.jpg",
+      ogImage: "/images/shop.webp",
     },
     title: "Contact",
     lead: "Call, write or visit us. Please check News for current holiday hours.",
@@ -142,7 +142,7 @@ export const en: DictionaryBase = {
       description:
         "Blumen Knorr is looking for creative florists (m/f/d) full-time, part-time or as a mini-job in Gütersloh.",
       keywords: ["florist job Gütersloh", "floristry vacancy"],
-      ogImage: "/images/shop.jpg",
+      ogImage: "/images/shop.webp",
     },
     title: "Careers",
     lead: "We are looking for creative, independent colleagues (m/f/d) full-time, part-time or as a mini-job.",
@@ -174,7 +174,7 @@ export const en: DictionaryBase = {
       description:
         "Answers about opening hours, orders, delivery, weddings, funeral flowers and chandeliers at Blumen Knorr in Gütersloh.",
       keywords: ["florist FAQ Gütersloh", "order flowers Gütersloh"],
-      ogImage: "/images/everyday.jpg",
+      ogImage: "/images/everyday.webp",
     },
     title: "Frequently asked questions",
     lead: "Quick answers are below. For personal requests, call us or send an email.",
@@ -184,7 +184,7 @@ export const en: DictionaryBase = {
       title: "Imprint | Blumen Knorr",
       description: "Legal notice and imprint of Blumen Knorr in Gütersloh.",
       keywords: ["imprint Blumen Knorr"],
-      ogImage: "/images/logo.jpg",
+      ogImage: "/images/logo.webp",
     },
     title: "Imprint",
     sections: [
@@ -233,7 +233,7 @@ export const en: DictionaryBase = {
       description:
         "Privacy policy of Blumen Knorr: how personal data is processed under the GDPR.",
       keywords: ["privacy Blumen Knorr"],
-      ogImage: "/images/logo.jpg",
+      ogImage: "/images/logo.webp",
     },
     title: "Privacy policy",
     sections: [
@@ -281,7 +281,7 @@ export const en: DictionaryBase = {
       description:
         "Current opening hours, holidays and updates from Blumen Knorr in Gütersloh.",
       keywords: ["Blumen Knorr opening hours", "florist news Gütersloh"],
-      ogImage: "/images/seasonal.jpg",
+      ogImage: "/images/seasonal.webp",
     },
     title: "News",
     lead: "Notes on opening hours, holidays and updates from the shop.",
@@ -404,13 +404,13 @@ export const en: DictionaryBase = {
     },
   ],
   gallery: [
-    { src: "/images/gallery-1.jpg", alt: "View into the Blumen Knorr shop" },
-    { src: "/images/gallery-3.jpg", alt: "Floristry and crystal chandeliers in the shop" },
-    { src: "/images/gallery-5.jpg", alt: "Sales floor with chandeliers and flowers" },
-    { src: "/images/gallery-2.jpg", alt: "Décor and home accessories" },
-    { src: "/images/gallery-4.jpg", alt: "Shelves with vases and vessels" },
-    { src: "/images/chandelier.jpg", alt: "Crystal chandelier in the shop" },
-    { src: "/images/decor-swan.jpg", alt: "Decorative glass sculpture" },
-    { src: "/images/gallery-8.jpg", alt: "Unusual decorative object" },
+    { src: "/images/gallery-1.webp", alt: "View into the Blumen Knorr shop" },
+    { src: "/images/gallery-3.webp", alt: "Floristry and crystal chandeliers in the shop" },
+    { src: "/images/gallery-5.webp", alt: "Sales floor with chandeliers and flowers" },
+    { src: "/images/gallery-2.webp", alt: "Décor and home accessories" },
+    { src: "/images/gallery-4.webp", alt: "Shelves with vases and vessels" },
+    { src: "/images/chandelier.webp", alt: "Crystal chandelier in the shop" },
+    { src: "/images/decor-swan.webp", alt: "Decorative glass sculpture" },
+    { src: "/images/gallery-8.webp", alt: "Unusual decorative object" },
   ],
 };

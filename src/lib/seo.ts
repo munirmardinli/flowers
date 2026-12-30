@@ -99,7 +99,7 @@ export function floristJsonLd(locale: Locale) {
     "@context": "https://schema.org",
     "@type": "Florist",
     name: business.name,
-    image: `${SITE_URL}/images/og.jpg`,
+    image: `${SITE_URL}/images/og.webp`,
     url: SITE_URL,
     telephone: "+4952415057815",
     email: business.email,

@@ -5,7 +5,7 @@ author: "Jörg Knorr"
 published: "2026-12-10"
 validUntil: "2027-01-13"
 teaser: "Adjusted opening hours for the Christmas season and New Year."
-image: /images/seasonal.jpg
+image: /images/seasonal.webp
 imageAlt: "Seasonal floristry in the Blumen Knorr shop"
 ---
 

@@ -123,7 +123,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               }}
             >
               <Image
-                src="/images/logo.jpg"
+                src="/images/logo.webp"
                 alt=""
                 width={48}
                 height={54}

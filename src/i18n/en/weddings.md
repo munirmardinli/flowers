@@ -4,14 +4,14 @@ slug: weddings
 title: "Weddings"
 teaser: "Bridal bouquet, table flowers and car décor — designed around your day."
 intro: "Wedding flowers create a festive, personal atmosphere. We design the bridal bouquet, table arrangements and décor for the couple’s car to match your wishes."
-image: /images/hero-courtyard-lg.jpg
+image: /images/hero-courtyard-lg.webp
 imageAlt: "White bridal bouquet with roses and baby's breath"
 seoTitle: "Wedding flowers Gütersloh | Blumen Knorr"
 seoDescription: "Bridal bouquets, table décor and car flowers for weddings in Gütersloh and nearby. Personal advice at Blumen Knorr."
 seoKeywords:
   - "wedding flowers Gütersloh"
   - "bridal bouquet"
-ogImage: /images/hero-courtyard-lg.jpg
+ogImage: /images/hero-courtyard-lg.webp
 order: 1
 ---
 
