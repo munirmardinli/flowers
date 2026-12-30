@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Container from "@mui/material/Container";
+import { PageContainer } from "@/components/ui/PageContainer";
 import Typography from "@mui/material/Typography";
 import type { PageViewProps } from "@/modular/types";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
@@ -15,7 +15,7 @@ export function ContactView({ locale, dict }: PageViewProps) {
     <>
       <Breadcrumbs locale={locale} dict={dict} items={[{ label: dict.nav.contact }]} />
       <PageHero title={dict.contact.title} lead={dict.contact.lead} />
-      <Container maxWidth="lg" sx={{ py: { xs: 4, md: 7 } }}>
+      <PageContainer sx={{ py: { xs: 4, md: 7 } }}>
         <Box
           sx={{
             display: "grid",
@@ -70,7 +70,7 @@ export function ContactView({ locale, dict }: PageViewProps) {
             <ContactForm copy={dict.form} />
           </Surface>
         </Box>
-      </Container>
+      </PageContainer>
     </>
   );
 }

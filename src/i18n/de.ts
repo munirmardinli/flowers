@@ -327,6 +327,7 @@ export const de: DictionaryBase = {
   },
   breadcrumbs: {
     home: "Startseite",
+    label: "Brotkrumen-Navigation",
   },
   faqs: [
     {

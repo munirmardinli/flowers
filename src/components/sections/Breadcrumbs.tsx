@@ -1,7 +1,10 @@
+import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
+import NavigateNextRoundedIcon from "@mui/icons-material/NavigateNextRounded";
+import Box from "@mui/material/Box";
 import MuiBreadcrumbs from "@mui/material/Breadcrumbs";
-import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import type { Dictionary, Locale } from "@/modular/types";
+import { PageContainer } from "@/components/ui/PageContainer";
 import { NavLink } from "@/components/ui/NavLink";
 import { getViewHref } from "@/lib/view";
 
@@ -16,25 +19,78 @@ interface BreadcrumbsProps {
   items: Crumb[];
 }
 
+const crumbLinkSx = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 0.5,
+  color: "primary.main",
+  fontWeight: 600,
+  fontSize: 14,
+  textDecoration: "none",
+  borderRadius: "8px",
+  px: 0.5,
+  py: 0.25,
+  "&:hover": {
+    bgcolor: "action.hover",
+    textDecoration: "underline",
+  },
+} as const;
+
 export function Breadcrumbs({ locale, dict, items }: BreadcrumbsProps) {
   return (
-    <Container maxWidth="lg" sx={{ pt: 2 }}>
-      <MuiBreadcrumbs aria-label="breadcrumb">
-        <NavLink href={getViewHref(locale, "home")} underline="hover">
-          {dict.breadcrumbs.home}
-        </NavLink>
-        {items.map((item) =>
-          item.href ? (
-            <NavLink key={item.label} href={item.href} underline="hover">
-              {item.label}
+    <Box sx={{ pt: 2.5 }}>
+      <PageContainer>
+        <Box
+          sx={{
+            display: "inline-flex",
+            maxWidth: "100%",
+            px: 1.5,
+            py: 1,
+            borderRadius: "14px",
+            border: "1px solid",
+            borderColor: "divider",
+            bgcolor: "background.paper",
+          }}
+        >
+          <MuiBreadcrumbs
+            aria-label={dict.breadcrumbs.label}
+            separator={<NavigateNextRoundedIcon fontSize="small" sx={{ color: "text.secondary" }} />}
+            sx={{
+              "& .MuiBreadcrumbs-ol": { flexWrap: "wrap", rowGap: 0.5 },
+              "& .MuiBreadcrumbs-li": { display: "inline-flex", alignItems: "center" },
+            }}
+          >
+            <NavLink href={getViewHref(locale, "home")} sx={crumbLinkSx}>
+              <HomeRoundedIcon sx={{ fontSize: 18 }} />
+              {dict.breadcrumbs.home}
             </NavLink>
-          ) : (
-            <Typography key={item.label} color="text.primary">
-              {item.label}
-            </Typography>
-          ),
-        )}
-      </MuiBreadcrumbs>
-    </Container>
+            {items.map((item, index) => {
+              const isLast = index === items.length - 1;
+              if (item.href && !isLast) {
+                return (
+                  <NavLink key={item.label} href={item.href} sx={crumbLinkSx}>
+                    {item.label}
+                  </NavLink>
+                );
+              }
+              return (
+                <Typography
+                  key={item.label}
+                  aria-current="page"
+                  sx={{
+                    color: "text.primary",
+                    fontWeight: 700,
+                    fontSize: 14,
+                    px: 0.5,
+                  }}
+                >
+                  {item.label}
+                </Typography>
+              );
+            })}
+          </MuiBreadcrumbs>
+        </Box>
+      </PageContainer>
+    </Box>
   );
 }

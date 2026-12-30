@@ -3,7 +3,7 @@
 import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded";
 import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
+import { PageContainer } from "@/components/ui/PageContainer";
 import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
@@ -39,7 +39,7 @@ export function Gallery({ title, lead, images, copy }: GalleryProps) {
   }
 
   return (
-    <Container maxWidth="lg" sx={{ py: { xs: 6, md: 9 } }}>
+    <PageContainer sx={{ py: { xs: 6, md: 9 } }}>
       <SectionHeading title={title} lead={lead} />
       <Box
         sx={{
@@ -161,6 +161,6 @@ export function Gallery({ title, lead, images, copy }: GalleryProps) {
           })}
         </Box>
       </Box>
-    </Container>
+    </PageContainer>
   );
 }

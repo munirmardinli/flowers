@@ -1,11 +1,11 @@
 "use client";
 
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useSyncExternalStore } from "react";
 import type { Dictionary, Locale } from "@/modular/types";
+import { NewsBar } from "@/components/layout/NewsBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteProvider } from "@/components/providers/SiteProvider";
@@ -19,6 +19,7 @@ import { NewsView } from "@/components/views/NewsView";
 import { ServiceDetailView } from "@/components/views/ServiceDetailView";
 import { ServicesView } from "@/components/views/ServicesView";
 import { LinkButton } from "@/components/ui/LinkButton";
+import { PageContainer } from "@/components/ui/PageContainer";
 import { SkipLinks } from "@/components/ui/SkipLinks";
 import { JsonLd } from "@/lib/JsonLd";
 import { floristJsonLd } from "@/lib/schema";
@@ -114,7 +115,12 @@ function SiteFrame({
     <SiteProvider locale={locale} view={view} dict={dict}>
       <SkipLinks dict={dict} />
       <JsonLd data={floristJsonLd(locale, dict)} />
-      <SiteHeader locale={locale} dict={dict} />
+      <Box sx={{ position: "sticky", top: 0, zIndex: 1100 }}>
+        {dict.news[0] ? (
+          <NewsBar locale={locale} dict={dict} item={dict.news[0]} />
+        ) : null}
+        <SiteHeader locale={locale} dict={dict} />
+      </Box>
       <Box component="main" id="main">
         <ActiveView locale={locale} dict={dict} view={view} />
       </Box>
@@ -134,14 +140,14 @@ function ActiveView({
 }) {
   if (!view) {
     return (
-      <Container maxWidth="sm" sx={{ py: 10, textAlign: "center" }}>
+      <PageContainer sx={{ py: 10, textAlign: "center" }}>
         <Typography variant="h3" component="h1" sx={{ mb: 2 }}>
           {locale === "de" ? "Seite nicht gefunden" : "Page not found"}
         </Typography>
         <LinkButton href={getViewHref(locale, "home")} variant="contained">
           {locale === "de" ? "Zur Startseite" : "Back home"}
         </LinkButton>
-      </Container>
+      </PageContainer>
     );
   }
 

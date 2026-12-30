@@ -323,6 +323,7 @@ export const en: DictionaryBase = {
   },
   breadcrumbs: {
     home: "Home",
+    label: "Breadcrumb",
   },
   faqs: [
     {

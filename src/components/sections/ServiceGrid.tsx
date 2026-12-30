@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
+import { PageContainer } from "@/components/ui/PageContainer";
 import type { Locale, ServiceContent } from "@/modular/types";
 import { ServiceCard } from "@/components/sections/ServiceCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -24,7 +24,7 @@ export function ServiceGrid({
   featured = false,
 }: ServiceGridProps) {
   return (
-    <Container maxWidth="lg" sx={{ py: { xs: 6, md: 9 } }}>
+    <PageContainer sx={{ py: { xs: 6, md: 9 } }}>
       {title ? (
         <SectionHeading eyebrow={eyebrow} title={title} lead={lead} />
       ) : null}
@@ -63,6 +63,6 @@ export function ServiceGrid({
           );
         })}
       </Box>
-    </Container>
+    </PageContainer>
   );
 }

@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
+import { PageContainer } from "@/components/ui/PageContainer";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
@@ -27,7 +27,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
         bgcolor: "inverse.main",
       }}
     >
-      <Container maxWidth="lg">
+      <PageContainer>
         <Box
           sx={{
             display: "grid",
@@ -111,7 +111,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
             {dict.nav.privacy}
           </NavLink>
         </Stack>
-      </Container>
+      </PageContainer>
     </Box>
   );
 }

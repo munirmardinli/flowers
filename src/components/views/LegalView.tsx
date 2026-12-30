@@ -1,4 +1,4 @@
-import Container from "@mui/material/Container";
+import { PageContainer } from "@/components/ui/PageContainer";
 import Typography from "@mui/material/Typography";
 import type { Dictionary, Locale } from "@/modular/types";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
@@ -19,11 +19,11 @@ export function LegalView({ locale, dict, kind }: LegalViewProps) {
     <>
       <Breadcrumbs locale={locale} dict={dict} items={[{ label: navLabel }]} />
       <PageHero title={content.title} />
-      <Container maxWidth="md" sx={{ py: { xs: 5, md: 7 } }}>
+      <PageContainer sx={{ py: { xs: 5, md: 7 } }}>
         {content.sections.map((section) => (
           <BoxSection key={section.heading} heading={section.heading} paragraphs={section.paragraphs} />
         ))}
-      </Container>
+      </PageContainer>
     </>
   );
 }

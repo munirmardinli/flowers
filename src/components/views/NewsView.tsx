@@ -1,4 +1,4 @@
-import Container from "@mui/material/Container";
+import { PageContainer } from "@/components/ui/PageContainer";
 import Typography from "@mui/material/Typography";
 import type { PageViewProps } from "@/modular/types";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
@@ -10,7 +10,7 @@ export function NewsView({ locale, dict }: PageViewProps) {
     <>
       <Breadcrumbs locale={locale} dict={dict} items={[{ label: dict.nav.news }]} />
       <PageHero title={dict.newsPage.title} lead={dict.newsPage.lead} />
-      <Container maxWidth="md" sx={{ py: { xs: 5, md: 7 } }}>
+      <PageContainer sx={{ py: { xs: 5, md: 7 } }}>
         {dict.news.map((item) => (
           <Surface key={item.id} sx={{ mb: 2 }}>
             <Typography variant="overline" color="primary">
@@ -26,7 +26,7 @@ export function NewsView({ locale, dict }: PageViewProps) {
             ))}
           </Surface>
         ))}
-      </Container>
+      </PageContainer>
     </>
   );
 }

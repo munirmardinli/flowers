@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
+import { PageContainer } from "@/components/ui/PageContainer";
 import Typography from "@mui/material/Typography";
 import type { PageViewProps } from "@/modular/types";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
@@ -18,7 +18,7 @@ export function AboutView({ locale, dict }: PageViewProps) {
         image="/images/shop.jpg"
         imageAlt={dict.about.title}
       />
-      <Container maxWidth="lg" sx={{ py: { xs: 5, md: 8 } }}>
+      <PageContainer sx={{ py: { xs: 5, md: 8 } }}>
         <Surface sx={{ mb: 4 }}>
           {dict.about.body.map((paragraph) => (
             <Typography key={paragraph} sx={{ mb: 2, fontSize: 18 }} color="text.secondary">
@@ -45,7 +45,7 @@ export function AboutView({ locale, dict }: PageViewProps) {
             </Surface>
           ))}
         </Box>
-      </Container>
+      </PageContainer>
       <Gallery
         title={dict.home.galleryTitle}
         images={dict.gallery}

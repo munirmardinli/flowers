@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
+import { PageContainer } from "@/components/ui/PageContainer";
 import Typography from "@mui/material/Typography";
 import type { Dictionary, Locale } from "@/modular/types";
 import { LinkButton } from "@/components/ui/LinkButton";
@@ -13,7 +13,7 @@ interface CtaBannerProps {
 export function CtaBanner({ locale, dict }: CtaBannerProps) {
   return (
     <Box sx={{ py: { xs: 4, md: 6 } }}>
-      <Container maxWidth="lg">
+      <PageContainer>
         <Box
           sx={{
             px: { xs: 3, md: 8 },
@@ -44,7 +44,7 @@ export function CtaBanner({ locale, dict }: CtaBannerProps) {
             {dict.cta.button}
           </LinkButton>
         </Box>
-      </Container>
+      </PageContainer>
     </Box>
   );
 }

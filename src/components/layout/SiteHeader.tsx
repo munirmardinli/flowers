@@ -4,11 +4,8 @@ import MenuIcon from "@mui/icons-material/Menu";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Container from "@mui/material/Container";
 import Drawer from "@mui/material/Drawer";
 import IconButton from "@mui/material/IconButton";
-import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
 import Stack from "@mui/material/Stack";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
@@ -20,6 +17,7 @@ import type { Dictionary, Locale, PageKey, ServiceId } from "@/modular/types";
 import { useSite } from "@/components/providers/SiteProvider";
 import { CallButton } from "@/components/ui/CallButton";
 import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
+import { PageContainer } from "@/components/ui/PageContainer";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { getViewHref, isHomePath } from "@/lib/view";
 import { business } from "@/lib/site";
@@ -48,14 +46,13 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
   const pathname = usePathname();
   const { view } = useSite();
   const [open, setOpen] = useState(false);
-  const [anchor, setAnchor] = useState<null | HTMLElement>(null);
   const onSite = isHomePath(pathname);
 
   const links: { page: PageKey; label: string }[] = [
     { page: "home", label: dict.nav.home },
+    { page: "services", label: dict.nav.services },
     { page: "about", label: dict.nav.about },
     { page: "faq", label: dict.nav.faq },
-    { page: "news", label: dict.nav.news },
     { page: "careers", label: dict.nav.careers },
     { page: "contact", label: dict.nav.contact },
   ];
@@ -65,13 +62,14 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
     (view === "services" ||
       dict.services.some((service) => service.id === (view as ServiceId)));
 
-  const isActive = (page: PageKey) => onSite && view === page;
+  const isActive = (page: PageKey) =>
+    page === "services" ? servicesActive : onSite && view === page;
   const callLabel = `${dict.nav.call} ${business.phoneDisplay}`;
 
   return (
     <AppBar
       id="navigation"
-      position="sticky"
+      position="static"
       elevation={0}
       sx={{
         color: "text.primary",
@@ -84,7 +82,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
             : "rgba(248,241,244,0.86)",
       }}
     >
-      <Container maxWidth="lg">
+      <PageContainer>
         <Toolbar
           disableGutters
           sx={{ gap: 1.5, minHeight: { xs: 72, md: 84 } }}
@@ -103,7 +101,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               px: 0.5,
               py: 0.5,
               border: "1px solid",
-              borderColor: isActive("home") ? "primary.main" : "transparent",
+              borderColor: onSite && view === "home" ? "primary.main" : "transparent",
               transition: "border-color 180ms ease, background-color 180ms ease",
               "&:hover": {
                 borderColor: "primary.main",
@@ -148,66 +146,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
             spacing={0.5}
             sx={{ display: { xs: "none", lg: "flex" }, alignItems: "center" }}
           >
-            <Button
-              component={Link}
-              href={getViewHref(locale, "home")}
-              color="inherit"
-              aria-current={isActive("home") ? "page" : undefined}
-              sx={navButtonSx(isActive("home"))}
-            >
-              {dict.nav.home}
-            </Button>
-            <Button
-              color="inherit"
-              onClick={(event) => setAnchor(event.currentTarget)}
-              aria-haspopup="menu"
-              aria-expanded={Boolean(anchor)}
-              aria-controls={anchor ? "services-menu" : undefined}
-              sx={navButtonSx(servicesActive)}
-            >
-              {dict.nav.services}
-            </Button>
-            <Menu
-              id="services-menu"
-              anchorEl={anchor}
-              open={Boolean(anchor)}
-              onClose={() => setAnchor(null)}
-              slotProps={{
-                paper: {
-                  sx: {
-                    mt: 1,
-                    borderRadius: "16px",
-                    border: "1px solid",
-                    borderColor: "divider",
-                    backdropFilter: "blur(16px)",
-                  },
-                },
-                list: {
-                  "aria-label": dict.nav.services,
-                },
-              }}
-            >
-              <MenuItem
-                component={Link}
-                href={getViewHref(locale, "services")}
-                onClick={() => setAnchor(null)}
-                selected={onSite && view === "services"}
-              >
-                {dict.nav.services}
-              </MenuItem>
-              {dict.services.map((service) => (
-                <MenuItem
-                  key={service.id}
-                  component={Link}
-                  href={getViewHref(locale, service.id)}
-                  onClick={() => setAnchor(null)}
-                  selected={onSite && view === service.id}
-                >
-                  {service.title}
-                </MenuItem>
-              ))}
-            </Menu>
-            {links.slice(1).map((item) => (
+            {links.map((item) => (
               <Button
                 key={item.page}
                 component={Link}
@@ -240,7 +179,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
             </IconButton>
           </Box>
         </Toolbar>
-      </Container>
+      </PageContainer>
 
       <Drawer
         anchor="right"
@@ -276,31 +215,6 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                 sx={{ justifyContent: "flex-start", ...navButtonSx(isActive(item.page)) }}
               >
                 {item.label}
-              </Button>
-            ))}
-            <Button
-              component={Link}
-              href={getViewHref(locale, "services")}
-              onClick={() => setOpen(false)}
-              aria-current={onSite && view === "services" ? "page" : undefined}
-              sx={{ justifyContent: "flex-start", ...navButtonSx(onSite && view === "services") }}
-            >
-              {dict.nav.services}
-            </Button>
-            {dict.services.map((service) => (
-              <Button
-                key={service.id}
-                component={Link}
-                href={getViewHref(locale, service.id)}
-                onClick={() => setOpen(false)}
-                aria-current={onSite && view === service.id ? "page" : undefined}
-                sx={{
-                  justifyContent: "flex-start",
-                  pl: 3,
-                  ...navButtonSx(onSite && view === service.id),
-                }}
-              >
-                {service.title}
               </Button>
             ))}
             <Box sx={{ pt: 1 }}>

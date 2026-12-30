@@ -184,6 +184,11 @@ export function createAppTheme(
           },
         },
       },
+      MuiContainer: {
+        defaultProps: {
+          maxWidth: "lg",
+        },
+      },
       MuiAppBar: {
         styleOverrides: {
           root: {

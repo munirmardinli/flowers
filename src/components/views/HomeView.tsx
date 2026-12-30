@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
+import { PageContainer } from "@/components/ui/PageContainer";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import type { PageViewProps } from "@/modular/types";
@@ -9,7 +9,6 @@ import { Surface } from "@/components/ui/Surface";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { Gallery } from "@/components/sections/Gallery";
-import { NewsBanner } from "@/components/sections/NewsBanner";
 import { OpeningHours } from "@/components/sections/OpeningHours";
 import { ServiceGrid } from "@/components/sections/ServiceGrid";
 import { JsonLd } from "@/lib/JsonLd";
@@ -47,8 +46,7 @@ export function HomeView({ locale, dict }: PageViewProps) {
               "linear-gradient(105deg, rgba(14,11,18,0.82) 0%, rgba(14,11,18,0.38) 58%, rgba(14,11,18,0.18) 100%)",
           }}
         />
-        <Container
-          maxWidth="lg"
+        <PageContainer
           sx={{
             position: "absolute",
             inset: 0,
@@ -88,14 +86,10 @@ export function HomeView({ locale, dict }: PageViewProps) {
               </LinkButton>
             </Stack>
           </Box>
-        </Container>
+        </PageContainer>
       </Box>
 
-      {dict.news[0] ? (
-        <NewsBanner locale={locale} dict={dict} item={dict.news[0]} />
-      ) : null}
-
-      <Container maxWidth="lg" sx={{ py: { xs: 6, md: 9 } }}>
+      <PageContainer sx={{ py: { xs: 6, md: 9 } }}>
         <Box
           sx={{
             display: "grid",
@@ -150,7 +144,7 @@ export function HomeView({ locale, dict }: PageViewProps) {
             </Box>
           </Surface>
         </Box>
-      </Container>
+      </PageContainer>
 
       <ServiceGrid
         locale={locale}

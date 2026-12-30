@@ -250,6 +250,7 @@ export interface Dictionary {
   galleryUi: GalleryCopy;
   breadcrumbs: {
     home: string;
+    label: string;
   };
   services: ServiceContent[];
   faqs: FaqItem[];

@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
+import { PageContainer } from "@/components/ui/PageContainer";
 import Typography from "@mui/material/Typography";
 import type { Dictionary, Locale, ServiceViewProps } from "@/modular/types";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
@@ -41,7 +41,7 @@ export function ServiceDetailView({
         image={service.image}
         imageAlt={service.imageAlt}
       />
-      <Container maxWidth="md" sx={{ py: { xs: 5, md: 8 } }}>
+      <PageContainer sx={{ py: { xs: 5, md: 8 } }}>
         {service.sections.map((section) => (
           <Surface key={section.heading} sx={{ mb: 2.5 }}>
             <Typography variant="h4" component="h2" sx={{ mb: 1.5 }}>
@@ -81,7 +81,7 @@ export function ServiceDetailView({
             ) : null}
           </Surface>
         ))}
-      </Container>
+      </PageContainer>
       <CtaBanner locale={locale} dict={dict} />
     </>
   );
